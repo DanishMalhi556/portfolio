@@ -1,22 +1,21 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { LenisContext } from "@/hooks/useLenis";
+import { lenisStore } from "@/hooks/useLenis";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-export function SmoothScroll({ children }: { children: ReactNode }) {
+export function SmoothScroll() {
   const reduced = useReducedMotion();
-  const [lenis, setLenis] = useState<Lenis | null>(null);
 
   useEffect(() => {
     if (reduced) return;
 
-    const instance = new Lenis({ lerp: 0.1, autoRaf: false });
-    instance.on("scroll", ScrollTrigger.update);
+    const lenis = new Lenis({ lerp: 0.1, autoRaf: false });
+    lenis.on("scroll", ScrollTrigger.update);
 
-    const tick = (time: number) => instance.raf(time * 1000);
+    const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
@@ -29,7 +28,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       const id = decodeURIComponent(link.hash.slice(1));
       if (!id || id === "top") {
         e.preventDefault();
-        instance.scrollTo(0);
+        lenis.scrollTo(0, { force: true });
         history.pushState(null, "", window.location.pathname);
         return;
       }
@@ -37,23 +36,23 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       const target = document.getElementById(id);
       if (!target) return;
       e.preventDefault();
-      instance.scrollTo(target);
+      lenis.scrollTo(target, { force: true });
       history.pushState(null, "", `#${id}`);
       if (target.hasAttribute("tabindex")) target.focus({ preventScroll: true });
     };
     document.addEventListener("click", onClick);
 
-    setLenis(instance);
+    lenisStore.set(lenis);
     ScrollTrigger.refresh();
 
     return () => {
       document.removeEventListener("click", onClick);
       gsap.ticker.remove(tick);
       gsap.ticker.lagSmoothing(500, 33);
-      instance.destroy();
-      setLenis(null);
+      lenis.destroy();
+      lenisStore.set(null);
     };
   }, [reduced]);
 
-  return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
+  return null;
 }

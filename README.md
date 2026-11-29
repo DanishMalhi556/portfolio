@@ -1,6 +1,6 @@
 # Danish Malhi — Portfolio
 
-Next.js 15 · TypeScript · Tailwind CSS v4 · GSAP · Lenis. Spec: [PORTFOLIO_SRS.md](./PORTFOLIO_SRS.md).
+Next.js 16 · TypeScript · Tailwind CSS v4 · GSAP · Lenis. Spec: [PORTFOLIO_SRS.md](./PORTFOLIO_SRS.md).
 
 ```bash
 npm install
