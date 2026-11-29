@@ -11,8 +11,8 @@
   --fg: #0e0e0e;
   --muted: #6b6a65;
   --line: #0e0e0e1f;
-  --accent: #7c6fe0;
-  --accent-2: #2dd4bf;
+  --accent: #6656d6;
+  --accent-2: #2dd4bf; /* decorative only, never text */
   --live: #84cc16;
   --grain-opacity: 0.03;
 

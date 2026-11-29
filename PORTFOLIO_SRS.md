@@ -68,7 +68,7 @@ You are a senior creative front-end engineer building an **award-quality, animat
 
 ## 3. Tech stack (fixed)
 
-- **Next.js 15** (App Router) + **TypeScript** (strict)
+- **Next.js 16** (App Router, Turbopack) + **TypeScript** (strict)
 - **Tailwind CSS v4** with CSS variables for theme tokens
 - **GSAP 3** + **ScrollTrigger** + **SplitText** (GSAP is free incl. plugins) — `@gsap/react` `useGSAP` hook
 - **Lenis** — smooth scrolling, synced with ScrollTrigger
@@ -94,11 +94,11 @@ You are a senior creative front-end engineer building an **award-quality, animat
 | `--fg` | `#0E0E0E` | `#F2F0E8` | main text, giant type |
 | `--muted` | `#6B6A65` | `#8B8C93` | labels, meta |
 | `--line` | `#0E0E0E1F` | `#F2F0E81A` | rules, dashed grid |
-| `--accent` | `#7C6FE0` (brand violet) | `#A78BFA` | links, highlights, cursor |
-| `--accent-2` | `#2DD4BF` (teal) | `#2DD4BF` | tags, small details |
+| `--accent` | `#6656D6` (brand violet, 5.2:1 on `--bg`) | `#A78BFA` | links, highlights, cursor |
+| `--accent-2` | `#2DD4BF` (teal) | `#2DD4BF` | decorative only — dots, tag borders, small details; **never text** |
 | `--live` | `#84CC16` | `#A3E635` | "available" dot |
 
-Rules: the site is **mostly monochrome** (bg + fg). Accent is used sparingly (≤ 5% of the screen). Never gradient backgrounds.
+Rules: the site is **mostly monochrome** (bg + fg). Accent is used sparingly (≤ 5% of the screen). Never gradient backgrounds. Text colours must meet WCAG AA against the surface they sit on; `--accent-2` fails AA as text, so it is decorative only.
 
 ### 4.2 Typography
 - **Display**: `Inter Tight` 800/900, tight tracking (`-0.04em`), line-height 0.9 — giant marquee & section titles (clamp 64px → 220px).
