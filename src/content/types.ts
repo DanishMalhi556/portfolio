@@ -125,7 +125,17 @@ export type Site = {
     solution: { label: string; text: string };
     stackLabel: string;
     cta: string;
-    sequence: { dir: string; frames: number; ext: "webp" | "jpg"; digits: number };
+    sequence: {
+      dir: string;
+      frames: number;
+      ext: "webp" | "jpg";
+      digits: number;
+      width: number;
+      height: number;
+      focusX: number;
+      alt: string;
+    };
+    steps: string;
   };
   work: {
     filters: WorkFilter[];

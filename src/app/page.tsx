@@ -1,3 +1,5 @@
+import { About } from "@/components/sections/About";
+import { FeaturedProject } from "@/components/sections/FeaturedProject";
 import { Hero } from "@/components/sections/Hero";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { CvButton } from "@/components/ui/CvButton";
@@ -5,61 +7,18 @@ import { Section } from "@/components/ui/Section";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { Tag } from "@/components/ui/Tag";
 import { site } from "@/content/site";
-import { getProject } from "@/lib/content";
 import { pad } from "@/lib/utils";
 
-// Hero is final (Phase 2). The remaining blocks are Phase 1 skeletons, replaced in Phases 3–5.
+// Hero, About and Featured are final. The remaining blocks are Phase 1 skeletons, replaced in Phases 4–5.
 export default function Home() {
   const { sections } = site;
-  const featured = getProject(site.featured.slug);
 
   return (
     <>
       <Hero />
 
-      <Section meta={sections.about}>
-        <div className="grid-12 gap-y-12">
-          <p className="col-span-12 font-display text-statement font-semibold tracking-[-0.03em] lg:col-span-8">
-            {site.about.statement}
-          </p>
-          <dl className="col-span-12 grid grid-cols-2 gap-x-6 gap-y-8 self-end lg:col-span-3 lg:col-start-10">
-            {site.about.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse gap-2 border-t border-line pt-3">
-                <dt className="type-label text-muted">{stat.label}</dt>
-                <dd className="type-display text-5xl">
-                  {stat.value}
-                  {stat.suffix}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Section>
-
-      {featured && (
-        <Section meta={sections.featured}>
-          <p className="type-label">{site.featured.eyebrow}</p>
-          <h3 className="type-display mt-4 text-section">{featured.title}</h3>
-          <div className="grid-12 mt-[clamp(32px,5vw,64px)] gap-y-10">
-            {[site.featured.problem, site.featured.solution].map((block) => (
-              <div key={block.label} className="col-span-12 md:col-span-4">
-                <p className="type-label text-muted">{block.label}</p>
-                <p className="mt-3 text-lead">{block.text}</p>
-              </div>
-            ))}
-            <div className="col-span-12 md:col-span-4">
-              <p className="type-label text-muted">{site.featured.stackLabel}</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {featured.stack.map((item) => (
-                  <li key={item}>
-                    <Tag>{item}</Tag>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Section>
-      )}
+      <About />
+      <FeaturedProject />
 
       <Section meta={sections.work}>
         <ol className="border-t border-line">

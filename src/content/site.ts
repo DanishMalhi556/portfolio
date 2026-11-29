@@ -102,7 +102,7 @@ export const site: Site = {
 
   featured: {
     slug: "spacear",
-    eyebrow: "Final year project — SpaceAR",
+    eyebrow: "Final year project",
     problem: { label: "Problem", text: "Buying furniture without knowing if it fits." }, // TODO(Dani): refine
     solution: {
       label: "What it does",
@@ -110,7 +110,20 @@ export const site: Site = {
     },
     stackLabel: "Built with",
     cta: "Read case study →",
-    sequence: { dir: "/sequences/spacear", frames: 150, ext: "webp", digits: 4 },
+    // Scroll-scrubbed image sequence (§5.4). The current frames are generated placeholders
+    // (npm run sequence:placeholder). TODO(Dani): replace with real frames — see SRS §14 for the
+    // ffmpeg command — then update frames/width/height to match.
+    sequence: {
+      dir: "/sequences/spacear",
+      frames: 120,
+      ext: "webp",
+      digits: 4,
+      width: 1280,
+      height: 720,
+      focusX: 0.55, // focal point kept in view when cropped (0 = left, 1 = right)
+      alt: "SpaceAR scanning a room, detecting a table and placing a true-to-scale sofa",
+    },
+    steps: "Step",
   },
 
   work: {

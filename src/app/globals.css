@@ -278,3 +278,61 @@ html.has-cursor * {
 html.has-cursor :is(input, textarea, [contenteditable="true"]) {
   cursor: text !important;
 }
+
+/* ---------- Featured image sequence ----------
+ * Static layout by default (no JS, reduced motion, low-end, missing frames).
+ * <ImageSequence> sets data-mode="cinematic": pinned stage, canvas, one text panel at a time. */
+
+[data-seq][data-mode="cinematic"] {
+  height: calc(100svh + 300vh);
+}
+
+[data-seq][data-mode="cinematic"] [data-seq-stage] {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+[data-seq][data-mode="cinematic"] [data-seq-media] {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+[data-seq][data-mode="cinematic"] [data-seq-poster] {
+  visibility: hidden;
+}
+
+[data-seq][data-mode="cinematic"] [data-seq-canvas],
+[data-seq][data-mode="cinematic"] [data-seq-scrim],
+[data-seq][data-mode="cinematic"] [data-seq-progress] {
+  display: block;
+}
+
+[data-seq][data-mode="cinematic"] [data-seq-label] {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--nav-h) + 20px);
+  padding-block: 0;
+}
+
+[data-seq][data-mode="cinematic"] [data-seq-panels] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding-block: 0;
+}
+
+[data-seq][data-mode="cinematic"] [data-seq-panel] {
+  position: absolute;
+  left: var(--pad-x);
+  bottom: clamp(96px, 16vh, 168px);
+  width: min(640px, calc(100% - 2 * var(--pad-x)));
+}
+
+[data-seq][data-mode="cinematic"] [data-seq-progress] {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(28px, 5vh, 48px);
+}

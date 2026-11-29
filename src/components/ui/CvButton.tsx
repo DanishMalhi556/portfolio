@@ -1,11 +1,11 @@
 "use client";
 
 import { useId } from "react";
-import { Download } from "lucide-react";
 import { site } from "@/content/site";
 import { available } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { ButtonFill, buttonClass } from "./Button";
+import { DownloadIcon } from "./icons";
 import { useToast } from "./Toast";
 
 type Props = {
@@ -19,7 +19,7 @@ export function CvButton({ variant = "button", label, className }: Props) {
   const tipId = useId();
   const toast = useToast();
   const text = label ?? (variant === "button" ? site.cv.label : site.cv.short);
-  const icon = <Download aria-hidden="true" className="size-3.5" strokeWidth={1.75} />;
+  const icon = <DownloadIcon className="size-3.5" />;
 
   if (available.cv) {
     return variant === "button" ? (

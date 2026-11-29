@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { ArrowDown } from "lucide-react";
 import { BlueprintGrid } from "@/components/ui/BlueprintGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { CvButton } from "@/components/ui/CvButton";
+import { ArrowDownIcon } from "@/components/ui/icons";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { Marquee } from "@/components/ui/Marquee";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -203,10 +203,7 @@ export function Hero() {
           </p>
           <div data-hero-item className="mt-7 flex flex-wrap items-center gap-3">
             <Magnetic>
-              <ButtonLink
-                href={site.hero.primaryCta.href}
-                icon={<ArrowDown aria-hidden="true" className="size-3.5" strokeWidth={1.75} />}
-              >
+              <ButtonLink href={site.hero.primaryCta.href} icon={<ArrowDownIcon className="size-3.5" />}>
                 {site.hero.primaryCta.label}
               </ButtonLink>
             </Magnetic>
