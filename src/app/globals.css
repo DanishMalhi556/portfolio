@@ -67,6 +67,21 @@
 
   --ease-reveal: cubic-bezier(0.215, 0.61, 0.355, 1);
   --animate-scroll-line: scroll-line 2.2s cubic-bezier(0.87, 0, 0.13, 1) infinite;
+  --animate-toast-in: toast-in 0.35s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  --animate-toast-out: toast-out 0.3s ease-in both;
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
 
   @keyframes scroll-line {
     0% {

@@ -1,11 +1,10 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
-// Register once. Heavier, section-specific plugins (e.g. Flip) are registered where they're used.
+// Register once. Occasional plugins (SplitText, Flip) are loaded where they're used.
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+  gsap.registerPlugin(ScrollTrigger, useGSAP);
   gsap.defaults({ ease: "power3.out", duration: 0.9 });
 }
 
@@ -19,4 +18,10 @@ export const MOTION_QUERY = {
   reduce: "(prefers-reduced-motion: reduce)",
 } as const;
 
-export { gsap, ScrollTrigger, SplitText, useGSAP };
+export { gsap, ScrollTrigger, useGSAP };
+
+export async function loadSplitText() {
+  const { SplitText } = await import("gsap/SplitText");
+  gsap.registerPlugin(SplitText);
+  return SplitText;
+}

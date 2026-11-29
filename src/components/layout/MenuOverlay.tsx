@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import { AnimatePresence, m, type Variants } from "framer-motion";
+import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, type Variants } from "framer-motion";
 import { BlueprintGrid } from "@/components/ui/BlueprintGrid";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { CvButton } from "@/components/ui/CvButton";
@@ -118,77 +118,86 @@ export function MenuOverlay({ open, onClose, returnFocusRef }: Props) {
     onClose();
   };
 
+  // Framer Motion lives only in this lazily loaded chunk.
   return (
-    <AnimatePresence>
-      {open && (
-        <m.div
-          ref={panel}
-          id="site-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label={site.ui.menu}
-          variants={reduced ? fade : wipe}
-          initial="hidden"
-          animate="shown"
-          exit="exit"
-          className="fixed inset-0 z-[60] flex flex-col bg-bg"
-          data-lenis-prevent
-        >
-          <BlueprintGrid verticals={[0, 50, 100]} horizontals={["calc(var(--nav-h) + 1px)"]} marks={false} />
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <AnimatePresence>
+          {open && (
+            <m.div
+              ref={panel}
+              id="site-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label={site.ui.menu}
+              variants={reduced ? fade : wipe}
+              initial="hidden"
+              animate="shown"
+              exit="exit"
+              className="fixed inset-0 z-[60] flex flex-col bg-bg"
+              data-lenis-prevent
+            >
+              <BlueprintGrid
+                verticals={[0, 50, 100]}
+                horizontals={["calc(var(--nav-h) + 1px)"]}
+                marks={false}
+              />
 
-          <div className="border-b border-line">
-            <div className="container-x flex h-(--nav-h) items-center justify-between">
-              <span className="type-display text-xl">{site.shortName}</span>
-              <button
-                ref={closeButton}
-                type="button"
-                onClick={onClose}
-                aria-label={site.ui.closeMenu}
-                className="type-label h-10 rounded-[2px] border border-line px-4 transition-colors hover:border-fg"
-              >
-                {site.ui.close}
-              </button>
-            </div>
-          </div>
-
-          <nav
-            aria-label={site.ui.primaryNav}
-            className="container-x relative flex flex-1 flex-col justify-center"
-          >
-            <ol className="flex flex-col gap-[clamp(4px,1vw,12px)]">
-              {site.nav.map((item, i) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={onNavigate}
-                    className="group flex items-baseline gap-[clamp(12px,2vw,32px)] outline-none"
+              <div className="border-b border-line">
+                <div className="container-x flex h-(--nav-h) items-center justify-between">
+                  <span className="type-display text-xl">{site.shortName}</span>
+                  <button
+                    ref={closeButton}
+                    type="button"
+                    onClick={onClose}
+                    aria-label={site.ui.closeMenu}
+                    className="type-label h-10 rounded-[2px] border border-line px-4 transition-colors hover:border-fg"
                   >
-                    <span className="type-label w-8 text-muted">{pad(i + 1)}</span>
-                    <span className="type-display text-[clamp(3rem,1.6rem+7vw,8.5rem)] uppercase">
-                      <MenuLinkText label={item.label} index={i} />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+                    {site.ui.close}
+                  </button>
+                </div>
+              </div>
 
-          <m.div variants={footVariants} className="container-x relative pb-[clamp(20px,4vw,40px)]">
-            <div className="grid gap-6 border-t border-line pt-6 md:grid-cols-[1fr_auto_auto] md:items-center md:gap-10">
-              <div className="max-w-sm">
-                <CopyEmail />
-              </div>
-              <SocialLinks />
-              <div className="type-label flex items-center gap-6">
-                <span>
-                  {site.city} · <LiveClock />
-                </span>
-                <CvButton variant="inline" />
-              </div>
-            </div>
-          </m.div>
-        </m.div>
-      )}
-    </AnimatePresence>
+              <nav
+                aria-label={site.ui.primaryNav}
+                className="container-x relative flex flex-1 flex-col justify-center"
+              >
+                <ol className="flex flex-col gap-[clamp(4px,1vw,12px)]">
+                  {site.nav.map((item, i) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        onClick={onNavigate}
+                        className="group flex items-baseline gap-[clamp(12px,2vw,32px)] outline-none"
+                      >
+                        <span className="type-label w-8 text-muted">{pad(i + 1)}</span>
+                        <span className="type-display text-[clamp(3rem,1.6rem+7vw,8.5rem)] uppercase">
+                          <MenuLinkText label={item.label} index={i} />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+
+              <m.div variants={footVariants} className="container-x relative pb-[clamp(20px,4vw,40px)]">
+                <div className="grid gap-6 border-t border-line pt-6 md:grid-cols-[1fr_auto_auto] md:items-center md:gap-10">
+                  <div className="max-w-sm">
+                    <CopyEmail />
+                  </div>
+                  <SocialLinks />
+                  <div className="type-label flex items-center gap-6">
+                    <span>
+                      {site.city} · <LiveClock />
+                    </span>
+                    <CvButton variant="inline" />
+                  </div>
+                </div>
+              </m.div>
+            </m.div>
+          )}
+        </AnimatePresence>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

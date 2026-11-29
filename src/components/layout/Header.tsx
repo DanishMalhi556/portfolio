@@ -1,19 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { StatusDot } from "@/components/ui/StatusBadge";
 import { site } from "@/content/site";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { ScrollTrigger } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 import { InfoBar } from "./InfoBar";
-import { MenuOverlay } from "./MenuOverlay";
 import { ThemeToggle } from "./ThemeToggle";
 
 const COMPACT_AFTER = 120;
 
+// The overlay (and its motion code) loads on first hover/focus of the Menu button.
+const loadMenu = () => import("./MenuOverlay");
+const MenuOverlay = dynamic(() => loadMenu().then((mod) => mod.MenuOverlay), { ssr: false });
+
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [menuRequested, setMenuRequested] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -60,7 +65,12 @@ export function Header() {
             <button
               ref={menuButton}
               type="button"
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                setMenuRequested(true);
+                setOpen(true);
+              }}
+              onPointerEnter={() => void loadMenu()}
+              onFocus={() => void loadMenu()}
               aria-label={site.ui.openMenu}
               aria-expanded={open}
               aria-controls="site-menu"
@@ -72,7 +82,7 @@ export function Header() {
         </div>
       </div>
 
-      <MenuOverlay open={open} onClose={close} returnFocusRef={menuButton} />
+      {menuRequested && <MenuOverlay open={open} onClose={close} returnFocusRef={menuButton} />}
     </header>
   );
 }

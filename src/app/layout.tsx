@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Inter_Tight, JetBrains_Mono } from "next/font/google";
-import { Cursor } from "@/components/layout/Cursor";
 import { Header } from "@/components/layout/Header";
+import { LazyCursor } from "@/components/layout/LazyCursor";
 import { Preloader } from "@/components/layout/Preloader";
 import { Providers } from "@/components/layout/Providers";
 import { site } from "@/content/site";
@@ -73,7 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <Cursor />
+          <LazyCursor />
         </Providers>
       </body>
     </html>

@@ -13,7 +13,7 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { site } from "@/content/site";
 import { available } from "@/lib/content";
-import { EASE, MOTION_QUERY, SplitText, gsap, useGSAP } from "@/lib/gsap";
+import { EASE, MOTION_QUERY, gsap, loadSplitText, useGSAP } from "@/lib/gsap";
 import { introStore, introWillPlay } from "@/lib/intro";
 
 const MOUSE_QUERY = `${MOTION_QUERY.ok} and (hover: hover) and (pointer: fine)`;
@@ -104,38 +104,51 @@ export function Hero() {
       gsap.set([...items, ...pitch], { opacity: 0 });
       gsap.set(items, { y: 24 });
 
-      const play = contextSafe(() => {
-        const tl = gsap.timeline({ defaults: { ease: EASE.reveal } });
-        tl.to(rows, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, 0)
-          .to(reveal, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 1.4, ease: "expo.out" }, 0.1)
-          .to(items, { y: 0, opacity: 1, duration: 0.9, stagger: 0.07 }, 0.4)
-          .set(pitch, { opacity: 1 }, 0.45);
+      // SplitText is fetched while the preloader runs, so it's ready when the entrance starts.
+      const splitText = loadSplitText();
+      let alive = true;
 
+      const revealPitch = contextSafe((SplitText: Awaited<typeof splitText>, delay: number) => {
+        gsap.set(pitch, { opacity: 1 });
         SplitText.create(pitch, {
           type: "lines",
           mask: "lines",
           autoSplit: true,
           onSplit: (self) =>
-            gsap.from(self.lines, {
-              yPercent: 100,
-              duration: 1,
-              stagger: 0.08,
-              ease: EASE.reveal,
-              delay: 0.45,
-            }),
+            gsap.from(self.lines, { yPercent: 100, duration: 1, stagger: 0.08, ease: EASE.reveal, delay }),
         });
+      });
+
+      const play = contextSafe(() => {
+        const start = performance.now();
+        gsap
+          .timeline({ defaults: { ease: EASE.reveal } })
+          .to(rows, { yPercent: 0, opacity: 1, duration: 1.3, stagger: 0.12, ease: "expo.out" }, 0)
+          .to(reveal, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 1.4, ease: "expo.out" }, 0.1)
+          .to(items, { y: 0, opacity: 1, duration: 0.9, stagger: 0.07 }, 0.4);
+
+        splitText
+          .then((SplitText) => {
+            if (alive) revealPitch(SplitText, Math.max(0, 0.45 - (performance.now() - start) / 1000));
+          })
+          .catch(() => {
+            if (alive) gsap.to(pitch, { opacity: 1, duration: 0.6 });
+          });
       });
 
       if (introStore.get() === "done") {
         play();
-        return;
+        return () => (alive = false);
       }
       const unsubscribe = introStore.subscribe(() => {
         if (introStore.get() !== "done") return;
         unsubscribe();
         play();
       });
-      return unsubscribe;
+      return () => {
+        alive = false;
+        unsubscribe();
+      };
     },
     { scope: root },
   );
