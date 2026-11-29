@@ -97,6 +97,7 @@ export type Site = {
     copy: string;
     copied: string;
     copyEmail: string;
+    email: string;
     view: string;
     scroll: string;
     backToTop: string;

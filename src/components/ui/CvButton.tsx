@@ -46,7 +46,7 @@ export function CvButton({ variant = "button", label, className }: Props) {
           "cursor-not-allowed",
           variant === "button"
             ? "inline-flex h-12 w-full items-center justify-center gap-3 rounded-[2px] border border-line px-6 type-label text-muted sm:w-auto"
-            : "text-muted",
+            : "text-muted [text-transform:inherit] [letter-spacing:inherit]",
           className,
         )}
       >

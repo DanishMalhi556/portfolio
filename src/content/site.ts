@@ -54,6 +54,7 @@ export const site: Site = {
     copy: "Copy",
     copied: "Copied ✓",
     copyEmail: "Copy email address",
+    email: "Email",
     view: "View",
     scroll: "Scroll",
     backToTop: "Back to top ↑",
