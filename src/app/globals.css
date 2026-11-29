@@ -66,6 +66,26 @@
   --text-lead--line-height: 1.55;
 
   --ease-reveal: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --animate-scroll-line: scroll-line 2.2s cubic-bezier(0.87, 0, 0.13, 1) infinite;
+
+  @keyframes scroll-line {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
   --ease-overlay: cubic-bezier(0.87, 0, 0.13, 1);
 }
 
@@ -212,16 +232,14 @@
   }
 }
 
-/* Outline type: transparent fill. */
+/*
+ * Outline type. Variable-font glyphs have overlapping contours, so the stroke is painted under a
+ * page-coloured fill (paint-order) to hide the inner overlaps; only the outer half of the stroke shows.
+ */
 @utility text-outline {
-  color: transparent;
-  -webkit-text-stroke: max(1px, 0.008em) var(--fg);
-}
-
-/* Outline type that still hides what's behind it (fill = page background). */
-@utility text-outline-solid {
   color: var(--bg);
-  -webkit-text-stroke: max(1.5px, 0.006em) var(--fg);
+  -webkit-text-stroke: max(2px, 0.014em) var(--fg);
+  paint-order: stroke fill;
 }
 
 /* ---------- Preloader (state set by an inline script in <head>) ---------- */
