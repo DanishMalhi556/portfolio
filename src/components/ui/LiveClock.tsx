@@ -32,12 +32,7 @@ export function LiveClock({ className }: { className?: string }) {
   const minute = useSyncExternalStore<number | null>(subscribe, currentMinute, () => null);
   const date = minute === null ? null : new Date(minute * 60_000);
   return (
-    <time
-      dateTime={date?.toISOString()}
-      aria-label={`${site.ui.localTime} ${site.city}`}
-      className={className}
-      style={{ fontVariantNumeric: "tabular-nums" }}
-    >
+    <time dateTime={date?.toISOString()} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
       {date ? formatter.format(date) : "--:-- --"}
     </time>
   );
