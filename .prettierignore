@@ -3,3 +3,4 @@ node_modules
 public
 package-lock.json
 PORTFOLIO_SRS.md
+src/lib/brand-icons.ts
