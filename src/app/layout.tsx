@@ -1,12 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/layout/Header";
+import { LazyCursor } from "@/components/layout/LazyCursor";
+import { Preloader } from "@/components/layout/Preloader";
 import { Providers } from "@/components/layout/Providers";
 import { site } from "@/content/site";
+import { introScript } from "@/lib/intro";
 import { themeColor } from "@/lib/theme";
 import "./globals.css";
 
 const display = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
+// Italic is only used for menu hover states, so it isn't preloaded.
+const displayItalic = Inter_Tight({
+  subsets: ["latin"],
+  style: "italic",
+  variable: "--font-inter-tight-italic",
+  display: "swap",
+  preload: false,
+});
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
 const mono = JetBrains_Mono({
   subsets: ["latin"],
@@ -47,10 +58,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${display.variable} ${displayItalic.variable} ${body.variable} ${mono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body>
         <Providers>
+          <Preloader />
           <a href="#main" className="skip-link type-label">
             {site.ui.skipToContent}
           </a>
@@ -58,6 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
+          <LazyCursor />
         </Providers>
       </body>
     </html>

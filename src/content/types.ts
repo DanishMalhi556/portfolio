@@ -78,20 +78,26 @@ export type Site = {
   role: string;
   headline: string;
   location: string;
+  city: string;
   timezone: string;
   status: { available: boolean; label: string; detail: string };
   email: string;
-  cv: { href: string; label: string; short: string };
+  cv: { href: string; label: string; short: string; comingSoon: string };
   socials: SocialLink[];
   nav: LinkItem[];
   ui: {
     skipToContent: string;
     menu: string;
     close: string;
+    openMenu: string;
+    closeMenu: string;
+    primaryNav: string;
+    socials: string;
     themeToggle: string;
     copy: string;
     copied: string;
     copyEmail: string;
+    email: string;
     view: string;
     scroll: string;
     backToTop: string;
@@ -102,7 +108,6 @@ export type Site = {
   sections: Record<"about" | "featured" | "work" | "experience" | "toolkit" | "contact", SectionMeta>;
   hero: {
     marquee: [string[], string[]];
-    separator: string;
     pitch: string;
     portrait: ImageAsset;
     primaryCta: LinkItem;

@@ -1,42 +1,21 @@
-import { BlueprintGrid } from "@/components/ui/BlueprintGrid";
+import { Hero } from "@/components/sections/Hero";
+import { CopyEmail } from "@/components/ui/CopyEmail";
+import { CvButton } from "@/components/ui/CvButton";
 import { Section } from "@/components/ui/Section";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { Tag } from "@/components/ui/Tag";
 import { site } from "@/content/site";
 import { getProject } from "@/lib/content";
-import { isExternal, isTodo, pad } from "@/lib/utils";
+import { pad } from "@/lib/utils";
 
-// Phase 1 skeleton: every section renders its real content from site.ts with base typography.
-// Each block is replaced by its animated section component in Phases 2–5.
+// Hero is final (Phase 2). The remaining blocks are Phase 1 skeletons, replaced in Phases 3–5.
 export default function Home() {
   const { sections } = site;
   const featured = getProject(site.featured.slug);
-  const contactLinks = [
-    { label: site.email, href: `mailto:${site.email}` },
-    ...site.socials,
-    { label: site.cv.label, href: site.cv.href },
-  ];
 
   return (
     <>
-      <section
-        aria-labelledby="hero-title"
-        className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-end overflow-hidden"
-      >
-        <BlueprintGrid />
-        <div className="container-x relative pb-[clamp(40px,7vw,96px)]">
-          <p className="type-label text-muted">{site.role}</p>
-          <h1 id="hero-title" className="type-display mt-6 text-giant uppercase">
-            {site.name}
-          </h1>
-          <div className="grid-12 mt-[clamp(24px,4vw,48px)] items-end gap-y-6">
-            <p className="measure col-span-12 text-lead md:col-span-6">{site.hero.pitch}</p>
-            <p className="type-label col-span-12 flex items-center gap-2 md:col-span-6 md:justify-self-end">
-              <span className="size-2 rounded-full bg-live" aria-hidden="true" />
-              {site.status.label}
-            </p>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       <Section meta={sections.about}>
         <div className="grid-12 gap-y-12">
@@ -153,23 +132,13 @@ export default function Home() {
         <h3 className="type-display text-section uppercase">{site.cta.title}</h3>
         <p className="measure mt-6 text-lead">{site.contact.intro}</p>
         <p className="type-label mt-3 text-muted">{site.cta.availability}</p>
-        <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-          {contactLinks.map((link) => (
-            <li key={link.label} className="type-label">
-              {isTodo(link.href) || isTodo(link.label) ? (
-                <span className="text-muted">{link.label}</span>
-              ) : (
-                <a
-                  href={link.href}
-                  className="underline decoration-line underline-offset-4 transition-colors hover:decoration-fg"
-                  {...(isExternal(link.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  {link.label}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <CvButton />
+          <SocialLinks />
+        </div>
+        <div className="mt-6 max-w-sm">
+          <CopyEmail />
+        </div>
       </Section>
     </>
   );

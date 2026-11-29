@@ -19,6 +19,8 @@
   --pad-x: clamp(16px, 4vw, 48px);
   --gap-x: clamp(12px, 2vw, 24px);
   --max-w: 1440px;
+  --infobar-h: 112px;
+  --nav-h: 56px;
 
   color-scheme: light;
 }
@@ -48,6 +50,7 @@
   --color-live: var(--live);
 
   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display-italic: var(--font-inter-tight-italic), var(--font-inter-tight), ui-sans-serif, sans-serif;
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
@@ -63,6 +66,41 @@
   --text-lead--line-height: 1.55;
 
   --ease-reveal: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --animate-scroll-line: scroll-line 2.2s cubic-bezier(0.87, 0, 0.13, 1) infinite;
+  --animate-toast-in: toast-in 0.35s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  --animate-toast-out: toast-out 0.3s ease-in both;
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes scroll-line {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
   --ease-overlay: cubic-bezier(0.87, 0, 0.13, 1);
 }
 
@@ -194,4 +232,49 @@
   &:focus-visible {
     translate: 0 0;
   }
+}
+
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.4s var(--ease-reveal);
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/*
+ * Outline type. Variable-font glyphs have overlapping contours, so the stroke is painted under a
+ * page-coloured fill (paint-order) to hide the inner overlaps; only the outer half of the stroke shows.
+ */
+@utility text-outline {
+  color: var(--bg);
+  -webkit-text-stroke: max(2px, 0.014em) var(--fg);
+  paint-order: stroke fill;
+}
+
+/* ---------- Preloader (state set by an inline script in <head>) ---------- */
+
+html:not([data-intro="play"]) [data-preloader] {
+  display: none;
+}
+
+html[data-intro="play"] {
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* ---------- Custom cursor (desktop, motion OK) ---------- */
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+html.has-cursor :is(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
 }
