@@ -1,6 +1,11 @@
 import type { Site } from "./types";
 
-// All copy on the site lives here. Search for "TODO(Dani)" before launch.
+// All copy on the site lives here.
+//
+// Placeholders:
+//   TODO_*      links/assets not provided yet. Components hide or disable anything still set to a
+//               TODO_* value (socials hidden, email box hidden, CV button disabled, portrait -> "DM").
+//   TODO(Dani)  copy that needs your real wording or details.
 
 export const site: Site = {
   name: "Danish Malhi", // TODO(Dani): confirm display name
@@ -9,14 +14,16 @@ export const site: Site = {
   role: "Software Engineer — Applied AI & Product",
   headline: "SE Student · Applied AI",
   location: "Karachi, PK",
+  city: "Karachi",
   timezone: "Asia/Karachi",
   status: {
     available: true,
     label: "Open for new roles",
     detail: "Open to internships & junior roles",
   },
-  email: "TODO(Dani)@gmail.com",
-  cv: { href: "/Danish-Malhi-CV.pdf", label: "Download CV", short: "Resume" },
+  email: "TODO_EMAIL",
+  // Put the PDF in /public, then set href to "/Danish-Malhi-CV.pdf".
+  cv: { href: "TODO_CV_PDF", label: "Download CV", short: "Resume", comingSoon: "CV coming soon" },
   socials: [
     {
       label: "GitHub",
@@ -24,7 +31,9 @@ export const site: Site = {
       handle: "@DanishMalhi556",
       icon: "github",
     },
-    { label: "LinkedIn", href: "TODO(Dani)", icon: "linkedin" },
+    { label: "LinkedIn", href: "TODO_LINKEDIN_URL", icon: "linkedin" },
+    { label: "X", href: "TODO_X_URL", icon: "x" },
+    { label: "Instagram", href: "TODO_INSTAGRAM_URL", icon: "instagram" },
   ],
   nav: [
     { label: "About", href: "#about" },
@@ -37,6 +46,10 @@ export const site: Site = {
     skipToContent: "Skip to content",
     menu: "Menu",
     close: "Close",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    primaryNav: "Primary",
+    socials: "Social links",
     themeToggle: "Toggle colour theme",
     copy: "Copy",
     copied: "Copied ✓",
@@ -65,10 +78,11 @@ export const site: Site = {
       ["AI Engineer", "Product Builder", "Software Engineer"],
       ["Machine Learning", "AR Experiences", "Growth Minded"],
     ],
-    separator: "✦",
     pitch:
       "I build AI-powered products end-to-end — from model to interface to launch. Final-year Software Engineer from Karachi.",
-    portrait: { src: "/images/portrait.webp", alt: "Portrait of Danish Malhi" }, // TODO(Dani): cut-out photo
+    // Cut-out PNG/WebP with transparent background, ≥1600px tall. Put it in /public/images and set src
+    // to "/images/portrait.webp" plus its real width/height.
+    portrait: { src: "TODO_PORTRAIT", alt: "Portrait of Danish Malhi", width: 1200, height: 1600 },
     primaryCta: { label: "View my work", href: "#work" },
   },
 
@@ -260,7 +274,7 @@ export const site: Site = {
       stack: ["Next.js", "TypeScript", "GSAP", "Lenis", "Tailwind CSS"],
       results: ["TODO(Dani)"],
       gallery: [],
-      links: { github: "https://github.com/DanishMalhi556" }, // TODO(Dani): repo URL
+      links: { github: "https://github.com/DanishMalhi556/portfolio" },
     },
   ],
 
@@ -376,7 +390,7 @@ export const site: Site = {
     credit: "Designed & built by Dani",
     links: [
       { label: "GitHub", href: "https://github.com/DanishMalhi556" },
-      { label: "LinkedIn", href: "TODO(Dani)" },
+      { label: "LinkedIn", href: "TODO_LINKEDIN_URL" },
       { label: "Notes", href: "/notes" },
     ],
   },
