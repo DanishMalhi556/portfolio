@@ -19,6 +19,8 @@
   --pad-x: clamp(16px, 4vw, 48px);
   --gap-x: clamp(12px, 2vw, 24px);
   --max-w: 1440px;
+  --infobar-h: 112px;
+  --nav-h: 56px;
 
   color-scheme: light;
 }
@@ -48,6 +50,7 @@
   --color-live: var(--live);
 
   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display-italic: var(--font-inter-tight-italic), var(--font-inter-tight), ui-sans-serif, sans-serif;
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
@@ -194,4 +197,51 @@
   &:focus-visible {
     translate: 0 0;
   }
+}
+
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.4s var(--ease-reveal);
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Outline type: transparent fill. */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.008em) var(--fg);
+}
+
+/* Outline type that still hides what's behind it (fill = page background). */
+@utility text-outline-solid {
+  color: var(--bg);
+  -webkit-text-stroke: max(1.5px, 0.006em) var(--fg);
+}
+
+/* ---------- Preloader (state set by an inline script in <head>) ---------- */
+
+html:not([data-intro="play"]) [data-preloader] {
+  display: none;
+}
+
+html[data-intro="play"] {
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* ---------- Custom cursor (desktop, motion OK) ---------- */
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+html.has-cursor :is(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
 }
