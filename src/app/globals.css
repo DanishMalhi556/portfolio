@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Theme tokens ---------- */
+
+:root {
+  --bg: #fbfaf5;
+  --surface: #f2f0e8;
+  --fg: #0e0e0e;
+  --muted: #6b6a65;
+  --line: #0e0e0e1f;
+  --accent: #7c6fe0;
+  --accent-2: #2dd4bf;
+  --live: #84cc16;
+  --grain-opacity: 0.03;
+
+  --pad-x: clamp(16px, 4vw, 48px);
+  --gap-x: clamp(12px, 2vw, 24px);
+  --max-w: 1440px;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0c10;
+  --surface: #14151b;
+  --fg: #f2f0e8;
+  --muted: #8b8c93;
+  --line: #f2f0e81a;
+  --accent: #a78bfa;
+  --accent-2: #2dd4bf;
+  --live: #a3e635;
+  --grain-opacity: 0.045;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-live: var(--live);
+
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@theme {
+  --text-giant: clamp(4rem, 1.2rem + 12vw, 13.75rem);
+  --text-giant--line-height: 0.9;
+  --text-section: clamp(2.75rem, 1.4rem + 6vw, 7.5rem);
+  --text-section--line-height: 0.9;
+  --text-statement: clamp(1.75rem, 1.1rem + 2.4vw, 3.5rem);
+  --text-statement--line-height: 1.12;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+
+  --ease-reveal: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-overlay: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    line-height: 1.6;
+    min-height: 100svh;
+  }
+
+  ::selection {
+    background-color: var(--fg);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Film grain: static SVG noise, never animated. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- Utilities ---------- */
+
+@utility container-x {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-x);
+}
+
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility measure {
+  max-width: 65ch;
+}
+
+@utility dash-v {
+  width: 1px;
+  background-image: linear-gradient(to bottom, var(--line) 0 50%, transparent 50% 100%);
+  background-size: 1px 10px;
+  background-repeat: repeat-y;
+}
+
+@utility dash-h {
+  height: 1px;
+  background-image: linear-gradient(to right, var(--line) 0 50%, transparent 50% 100%);
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+}
+
+@utility reg-mark {
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
+  background:
+    linear-gradient(var(--muted), var(--muted)) center / 1px 100% no-repeat,
+    linear-gradient(var(--muted), var(--muted)) center / 100% 1px no-repeat;
+  opacity: 0.45;
+}
+
+@utility skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+  padding: 10px 14px;
+  background-color: var(--fg);
+  color: var(--bg);
+  translate: 0 -150%;
+  transition: translate 0.2s var(--ease-reveal);
+
+  &:focus-visible {
+    translate: 0 0;
+  }
+}
