@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Copy } from "lucide-react";
 import { site } from "@/content/site";
 import { available } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { CheckIcon, CopyIcon } from "./icons";
 import { useToast } from "./Toast";
 
 /** Email box: click to copy + toast. Hidden while the email is still a TODO_* placeholder. */
@@ -30,7 +30,7 @@ export function CopyEmail({ className }: { className?: string }) {
     }
   };
 
-  const Icon = copied ? Check : Copy;
+  const Icon = copied ? CheckIcon : CopyIcon;
 
   return (
     <button
@@ -44,11 +44,7 @@ export function CopyEmail({ className }: { className?: string }) {
       )}
     >
       <span className="truncate font-mono text-[0.8125rem] tracking-[0.02em]">{site.email}</span>
-      <Icon
-        aria-hidden="true"
-        className="size-4 shrink-0 text-muted group-hover:text-fg"
-        strokeWidth={1.75}
-      />
+      <Icon className="size-4 shrink-0 text-muted group-hover:text-fg" />
     </button>
   );
 }

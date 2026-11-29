@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { StatusDot } from "@/components/ui/StatusBadge";
 import { site } from "@/content/site";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -13,12 +12,12 @@ import { ThemeToggle } from "./ThemeToggle";
 const COMPACT_AFTER = 120;
 
 // The overlay (and its motion code) loads on first hover/focus of the Menu button.
-const loadMenu = () => import("./MenuOverlay");
-const MenuOverlay = dynamic(() => loadMenu().then((mod) => mod.MenuOverlay), { ssr: false });
+type MenuComponent = typeof import("./MenuOverlay").MenuOverlay;
+const loadMenu = () => import("./MenuOverlay").then((mod) => mod.MenuOverlay);
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [menuRequested, setMenuRequested] = useState(false);
+  const [Menu, setMenu] = useState<MenuComponent | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -66,8 +65,8 @@ export function Header() {
               ref={menuButton}
               type="button"
               onClick={() => {
-                setMenuRequested(true);
                 setOpen(true);
+                if (!Menu) loadMenu().then((component) => setMenu(() => component));
               }}
               onPointerEnter={() => void loadMenu()}
               onFocus={() => void loadMenu()}
@@ -82,7 +81,7 @@ export function Header() {
         </div>
       </div>
 
-      {menuRequested && <MenuOverlay open={open} onClose={close} returnFocusRef={menuButton} />}
+      {Menu && <Menu open={open} onClose={close} returnFocusRef={menuButton} />}
     </header>
   );
 }

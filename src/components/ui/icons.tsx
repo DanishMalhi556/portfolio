@@ -1,3 +1,4 @@
+import type { SVGProps } from "react";
 import type { SocialLink } from "@/content/types";
 import { siGithub, siInstagram, siX } from "@/lib/brand-icons";
 
@@ -19,3 +20,48 @@ export function BrandIcon({ name, className }: { name: SocialLink["icon"]; class
     </svg>
   );
 }
+
+// UI icons (24px grid, 1.75 stroke), inlined to keep an icon runtime out of the initial bundle.
+type IconProps = SVGProps<SVGSVGElement>;
+
+function Stroke({ children, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export const ArrowDownIcon = (props: IconProps) => (
+  <Stroke {...props}>
+    <path d="M12 5v14M19 12l-7 7-7-7" />
+  </Stroke>
+);
+
+export const CheckIcon = (props: IconProps) => (
+  <Stroke {...props}>
+    <path d="M20 6 9 17l-5-5" />
+  </Stroke>
+);
+
+export const CopyIcon = (props: IconProps) => (
+  <Stroke {...props}>
+    <rect x="8" y="8" width="13" height="13" rx="2" />
+    <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+  </Stroke>
+);
+
+export const DownloadIcon = (props: IconProps) => (
+  <Stroke {...props}>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+  </Stroke>
+);
