@@ -107,7 +107,19 @@ export function startSequence(section: HTMLElement, config: SequenceConfig) {
   const stepLabel = section.querySelector<HTMLElement>("[data-seq-step]");
 
   const setup = () => {
+    // The section grows by ~300vh here. If the viewport is already below it (a #hash link or a
+    // mid-page reload), shift the scroll by the same amount so the visible content doesn't jump.
+    const before = section.offsetHeight;
+    const viewingBelow = window.scrollY + window.innerHeight / 2 > section.offsetTop + before;
     section.dataset.mode = "cinematic";
+    if (viewingBelow) {
+      const y = window.scrollY + section.offsetHeight - before;
+      const lenis = lenisStore.get();
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(y, { immediate: true, force: true });
+      } else window.scrollTo(0, y);
+    }
     resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
     resize();
