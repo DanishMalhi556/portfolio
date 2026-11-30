@@ -5,6 +5,7 @@ import { StatusDot } from "@/components/ui/StatusBadge";
 import { site } from "@/content/site";
 import { activeSocials, available } from "@/lib/content";
 import { ThemeToggle } from "./ThemeToggle";
+import { TransitionLink } from "./TransitionLink";
 
 function Column({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -21,9 +22,9 @@ export function InfoBar() {
     <div className="hidden border-b border-line lg:block">
       <div className="container-x grid h-(--infobar-h) grid-cols-[repeat(4,minmax(0,1fr))_auto] content-center items-start gap-x-(--gap-x)">
         <Column label={site.header.name}>
-          <a href="#top" className="link-underline w-fit">
+          <TransitionLink href="#top" className="link-underline w-fit">
             {site.name}
-          </a>
+          </TransitionLink>
           <span>
             {site.city} · <LiveClock />
           </span>
@@ -42,9 +43,9 @@ export function InfoBar() {
             <ul className="grid w-fit grid-cols-2 gap-x-6 gap-y-1">
               {site.nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="link-underline">
+                  <TransitionLink href={item.href} className="link-underline">
                     {item.label}
-                  </a>
+                  </TransitionLink>
                 </li>
               ))}
             </ul>

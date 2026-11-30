@@ -8,6 +8,7 @@ import { ScrollTrigger } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 import { InfoBar } from "./InfoBar";
 import { ThemeToggle } from "./ThemeToggle";
+import { TransitionLink } from "./TransitionLink";
 
 const COMPACT_AFTER = 120;
 
@@ -48,9 +49,9 @@ export function Header() {
         )}
       >
         <div className="container-x flex h-(--nav-h) items-center justify-between gap-4">
-          <a href="#top" aria-label={site.name} className="type-display text-xl">
+          <TransitionLink href="#top" aria-label={site.name} className="type-display text-xl">
             {site.shortName}
-          </a>
+          </TransitionLink>
 
           {site.status.available && (
             <p className="type-label hidden items-center gap-2.5 sm:flex">

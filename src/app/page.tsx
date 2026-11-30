@@ -1,15 +1,15 @@
 import { About } from "@/components/sections/About";
 import { FeaturedProject } from "@/components/sections/FeaturedProject";
 import { Hero } from "@/components/sections/Hero";
+import { Work } from "@/components/sections/Work";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { CvButton } from "@/components/ui/CvButton";
 import { Section } from "@/components/ui/Section";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { Tag } from "@/components/ui/Tag";
 import { site } from "@/content/site";
-import { pad } from "@/lib/utils";
 
-// Hero, About and Featured are final. The remaining blocks are Phase 1 skeletons, replaced in Phases 4–5.
+// Hero → Work are final. Experience, Toolkit and Contact are Phase 1 skeletons, replaced in Phase 5.
 export default function Home() {
   const { sections } = site;
 
@@ -20,24 +20,7 @@ export default function Home() {
       <About />
       <FeaturedProject />
 
-      <Section meta={sections.work}>
-        <ol className="border-t border-line">
-          {site.projects.map((project, i) => (
-            <li key={project.slug} className="grid-12 items-baseline gap-y-2 border-b border-line py-6">
-              <span className="type-label col-span-2 text-muted md:col-span-1">{pad(i + 1)}</span>
-              <h3 className="type-display col-span-10 text-[clamp(1.75rem,1rem+3vw,4rem)] md:col-span-6">
-                {project.title}
-              </h3>
-              <span className="type-label col-span-6 col-start-3 text-muted md:col-span-3 md:col-start-auto">
-                {project.category}
-              </span>
-              <span className="type-label col-span-4 text-right text-muted md:col-span-2">
-                {project.year}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      <Work />
 
       <Section meta={sections.experience}>
         <ol>

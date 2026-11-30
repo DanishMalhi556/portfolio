@@ -102,10 +102,10 @@ export function Cursor() {
           className="type-label relative text-[0.625rem] text-bg opacity-0 transition-opacity duration-200 group-data-[state=label]/cursor:opacity-100"
         />
       </div>
-      <div
-        ref={dot}
-        className="absolute top-0 left-0 size-2 rounded-full bg-white transition-[scale,opacity] duration-200 group-data-[state=hide]/cursor:opacity-0 group-data-[state=label]/cursor:scale-0 group-data-[state=link]/cursor:scale-50"
-      />
+      {/* GSAP moves the wrapper; the inner dot keeps its CSS scale states (GSAP resets `scale` on elements it transforms). */}
+      <div ref={dot} className="absolute top-0 left-0 size-2">
+        <span className="block size-full rounded-full bg-white transition-[scale,opacity] duration-200 group-data-[state=hide]/cursor:opacity-0 group-data-[state=label]/cursor:scale-0 group-data-[state=link]/cursor:scale-50" />
+      </div>
     </div>
   );
 }

@@ -11,6 +11,7 @@ import { site } from "@/content/site";
 import { useLenis } from "@/hooks/useLenis";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { pad } from "@/lib/utils";
+import { TransitionLink } from "./TransitionLink";
 
 const EXPO: [number, number, number, number] = [0.87, 0, 0.13, 1];
 const REVEAL: [number, number, number, number] = [0.215, 0.61, 0.355, 1];
@@ -165,7 +166,7 @@ export function MenuOverlay({ open, onClose, returnFocusRef }: Props) {
                 <ol className="flex flex-col gap-[clamp(4px,1vw,12px)]">
                   {site.nav.map((item, i) => (
                     <li key={item.href}>
-                      <a
+                      <TransitionLink
                         href={item.href}
                         onClick={onNavigate}
                         className="group flex items-baseline gap-[clamp(12px,2vw,32px)] outline-none"
@@ -174,7 +175,7 @@ export function MenuOverlay({ open, onClose, returnFocusRef }: Props) {
                         <span className="type-display text-[clamp(3rem,1.6rem+7vw,8.5rem)] uppercase">
                           <MenuLinkText label={item.label} index={i} />
                         </span>
-                      </a>
+                      </TransitionLink>
                     </li>
                   ))}
                 </ol>
