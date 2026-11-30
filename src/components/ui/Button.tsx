@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
+import { TransitionLink } from "@/components/layout/TransitionLink";
 import { cn, isExternal } from "@/lib/utils";
 
 export type ButtonVariant = "filled" | "outline";
@@ -40,17 +41,29 @@ type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 };
 
 export function ButtonLink({ href, variant = "filled", icon, className, children, ...rest }: LinkProps) {
-  const external = isExternal(href);
+  const content = (
+    <>
+      <ButtonFill variant={variant} />
+      <span>{children}</span>
+      {icon}
+    </>
+  );
+  // Internal routes get the page-transition wipe.
+  if (href.startsWith("/")) {
+    return (
+      <TransitionLink href={href} className={buttonClass(variant, className)} {...rest}>
+        {content}
+      </TransitionLink>
+    );
+  }
   return (
     <a
       href={href}
       className={buttonClass(variant, className)}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...(isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...rest}
     >
-      <ButtonFill variant={variant} />
-      <span>{children}</span>
-      {icon}
+      {content}
     </a>
   );
 }
