@@ -22,7 +22,7 @@ export function ProjectArt({
       <span className="dash-v absolute inset-y-0 left-1/3" />
       <span className="dash-v absolute inset-y-0 left-2/3" />
       <span className="dash-h absolute inset-x-0 top-1/4" />
-      <span className="type-label absolute top-[6cqw] left-[6cqw] text-[max(10px,2.6cqw)] text-muted">
+      <span className="type-label absolute top-[6cqw] left-[6cqw] text-[max(12px,2.6cqw)] text-muted">
         {project.category}
       </span>
       <Star className="absolute top-[6cqw] right-[6cqw] size-[5cqw] text-accent" />

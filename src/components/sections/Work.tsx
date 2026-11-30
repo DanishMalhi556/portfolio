@@ -59,7 +59,7 @@ export function Work() {
                 data-preview={i}
                 className="group block lg:grid lg:grid-cols-12 lg:items-baseline lg:gap-x-(--gap-x) lg:border-b lg:border-line lg:py-7"
               >
-                <div className="relative mb-5 aspect-[4/3] overflow-hidden lg:hidden">
+                <div data-work-visual className="relative mb-5 aspect-[4/3] overflow-hidden lg:hidden">
                   <ProjectVisual
                     project={project}
                     index={i + 1}
@@ -94,18 +94,12 @@ export function Work() {
           {work.empty}
         </p>
 
-        {/* Cursor-following preview (desktop, fine pointer, motion OK). */}
+        {/* Cursor-following preview (desktop, fine pointer, motion OK); filled from the card visuals. */}
         <div
           data-work-preview
           aria-hidden="true"
           className="pointer-events-none fixed top-0 left-0 z-40 hidden aspect-[4/3] w-[min(26vw,360px)] overflow-hidden"
-        >
-          {projects.map((project, i) => (
-            <div key={project.slug} data-preview-item={i} className="absolute inset-0 opacity-0">
-              <ProjectVisual project={project} index={i + 1} kind="preview" sizes="360px" />
-            </div>
-          ))}
-        </div>
+        />
       </div>
       <WorkEnhancer />
     </Section>

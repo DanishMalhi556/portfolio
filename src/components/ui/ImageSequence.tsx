@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { SequenceConfig } from "@/lib/image-sequence";
+import { whenNear } from "@/lib/schedule";
 
 type NetworkInfo = { saveData?: boolean; effectiveType?: string };
 
@@ -31,11 +32,18 @@ export function ImageSequence(config: SequenceConfig) {
 
     let cleanup: (() => void) | undefined;
     let cancelled = false;
-    import("@/lib/image-sequence").then(({ startSequence }) => {
-      if (!cancelled) cleanup = startSequence(section, { dir, frames, ext, digits, focusX });
-    });
+    // Nothing (engine or frames) is fetched until the section is within ~half a screen.
+    const cancelNear = whenNear(
+      section,
+      () =>
+        import("@/lib/image-sequence").then(({ startSequence }) => {
+          if (!cancelled) cleanup = startSequence(section, { dir, frames, ext, digits, focusX });
+        }),
+      "50% 0px",
+    );
     return () => {
       cancelled = true;
+      cancelNear();
       cleanup?.();
     };
   }, [reduced, dir, frames, ext, digits, focusX]);

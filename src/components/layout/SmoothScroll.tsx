@@ -48,7 +48,6 @@ export function SmoothScroll() {
       gsap.ticker.lagSmoothing(0);
       document.addEventListener("click", onClick);
       lenisStore.set(lenis);
-      ScrollTrigger.refresh();
     });
 
     return () => {
