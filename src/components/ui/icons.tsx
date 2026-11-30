@@ -47,6 +47,18 @@ export const ArrowDownIcon = (props: IconProps) => (
   </Stroke>
 );
 
+export const ArrowUpRightIcon = (props: IconProps) => (
+  <Stroke {...props}>
+    <path d="M7 17 17 7M7 7h10v10" />
+  </Stroke>
+);
+
+export const ArrowLeftIcon = (props: IconProps) => (
+  <Stroke {...props}>
+    <path d="M19 12H5M12 19l-7-7 7-7" />
+  </Stroke>
+);
+
 export const CheckIcon = (props: IconProps) => (
   <Stroke {...props}>
     <path d="M20 6 9 17l-5-5" />
