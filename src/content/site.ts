@@ -129,6 +129,7 @@ export const site: Site = {
   work: {
     filters: ["All", "AI-ML", "Mobile", "Web", "Product"],
     filterLabel: "Filter projects",
+    count: { one: "project", other: "projects" },
     empty: "Nothing here yet.",
   },
 
@@ -147,6 +148,7 @@ export const site: Site = {
     gallery: "Gallery",
     next: "Next project",
     back: "All work",
+    none: "—",
   },
 
   // TODO(Dani): replace drafts with real details, links and screenshots (3–5 per project).

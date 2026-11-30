@@ -140,6 +140,7 @@ export type Site = {
   work: {
     filters: WorkFilter[];
     filterLabel: string;
+    count: { one: string; other: string };
     empty: string;
   };
   caseStudy: {
@@ -157,6 +158,7 @@ export type Site = {
     gallery: string;
     next: string;
     back: string;
+    none: string;
   };
   projects: Project[];
   experience: Experience[];
