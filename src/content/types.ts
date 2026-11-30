@@ -165,6 +165,7 @@ export type Site = {
   toolkit: { title: string; groups: StackGroup[] };
   cta: { title: string; button: string; availability: string };
   contact: {
+    title: string;
     intro: string;
     form: {
       name: string;
@@ -178,10 +179,13 @@ export type Site = {
       error: string;
       retry: string;
       privacy: string;
+      subjectPlaceholder: string;
+      honeypot: string;
+      errors: { name: string; email: string; subject: string; message: string; rateLimited: string };
     };
   };
-  footer: { credit: string; links: LinkItem[] };
+  footer: { credit: string; notes: LinkItem };
   notFound: { title: string; message: string; back: string };
-  notes: { title: string; comingSoon: string };
+  notes: { title: string; comingSoon: string; description: string };
   seo: { title: string; description: string; url: string; ogImage: string; keywords: string[] };
 };

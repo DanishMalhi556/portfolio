@@ -386,6 +386,7 @@ export const site: Site = {
   },
 
   contact: {
+    title: "Say hello",
     intro: "Hiring, building something, or just curious? Drop me a line.", // TODO(Dani)
     form: {
       name: "Name",
@@ -399,16 +400,22 @@ export const site: Site = {
       error: "Something went wrong. Please try again.",
       retry: "Retry",
       privacy: "I'll never share your data. Pinky promise.",
+      subjectPlaceholder: "Choose one",
+      honeypot: "Leave this field empty",
+      errors: {
+        name: "Please tell me your name.",
+        email: "That email doesn't look right.",
+        subject: "Pick a subject.",
+        message: "A few more words, please (10+ characters).",
+        rateLimited: "Too many messages — please try again in a few minutes.",
+      },
     },
   },
 
+  // Social links in the footer come from `socials` (TODO_* ones are hidden).
   footer: {
     credit: "Designed & built by Dani",
-    links: [
-      { label: "GitHub", href: "https://github.com/DanishMalhi556" },
-      { label: "LinkedIn", href: "TODO_LINKEDIN_URL" },
-      { label: "Notes", href: "/notes" },
-    ],
+    notes: { label: "Notes", href: "/notes" },
   },
 
   notFound: {
@@ -417,7 +424,11 @@ export const site: Site = {
     back: "Back home",
   },
 
-  notes: { title: "Notes", comingSoon: "Coming soon" },
+  notes: {
+    title: "Notes",
+    comingSoon: "Coming soon",
+    description: "Writing on AI, product and building things.",
+  },
 
   seo: {
     title: "Danish Malhi — Software Engineer, Applied AI & Product",
