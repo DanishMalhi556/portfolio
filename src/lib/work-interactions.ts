@@ -57,8 +57,19 @@ export function enhanceWork(root: HTMLElement) {
   const mm = gsap.matchMedia();
   if (preview) {
     mm.add(PREVIEW_QUERY, () => {
-      const previews = Array.from(preview.querySelectorAll<HTMLElement>("[data-preview-item]"));
       const links = Array.from(root.querySelectorAll<HTMLElement>("[data-preview]"));
+      // One preview per project, cloned from the (mobile) card visuals that are already in the DOM.
+      const previews = links.map((link) => {
+        const holder = document.createElement("div");
+        holder.className = "absolute inset-0 opacity-0";
+        const visual = link.querySelector("[data-work-visual]")?.cloneNode(true) as HTMLElement | undefined;
+        if (visual) {
+          visual.className = "relative size-full";
+          holder.append(visual);
+        }
+        preview.append(holder);
+        return holder;
+      });
       gsap.set(preview, { display: "block", xPercent: -50, yPercent: -50, clipPath: "inset(100% 0% 0% 0%)" });
 
       const xTo = gsap.quickTo(preview, "x", { duration: 0.6, ease: "power3.out" });
@@ -108,6 +119,7 @@ export function enhanceWork(root: HTMLElement) {
         listeners.forEach((off) => off());
         window.removeEventListener("pointermove", onMove);
         gsap.set(preview, { clearProps: "all" });
+        preview.replaceChildren();
       };
     });
   }

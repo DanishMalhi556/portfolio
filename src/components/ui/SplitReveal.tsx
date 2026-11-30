@@ -28,6 +28,7 @@ export function SplitReveal({ children, as: Tag = "div", className, id, delay = 
           SplitText.create(el, {
             type: "lines",
             mask: "lines",
+            aria: "none",
             autoSplit: true,
             onSplit: (self) =>
               gsap.from(self.lines, {

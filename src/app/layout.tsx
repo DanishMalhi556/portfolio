@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LazyCursor } from "@/components/layout/LazyCursor";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Preloader } from "@/components/layout/Preloader";
 import { Providers } from "@/components/layout/Providers";
+import { ScrollEffects } from "@/components/layout/ScrollEffects";
 import { site } from "@/content/site";
 import { introScript } from "@/lib/intro";
 import { themeColor } from "@/lib/theme";
@@ -74,6 +76,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
+          <Footer />
+          <ScrollEffects />
           <PageTransition />
           <LazyCursor />
         </Providers>

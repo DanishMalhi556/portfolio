@@ -23,7 +23,10 @@ export function TransitionLink({ href, onClick, onPointerEnter, onFocus, ...prop
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    // Modified clicks (new tab/window), target/download links and middle clicks (auxclick) stay native.
+    const native = (props.target && props.target !== "_self") || props.download !== undefined;
+    if (e.defaultPrevented || native || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return;
     e.preventDefault();
     if (!coverThen(to, () => router.push(to))) router.push(to);
   };

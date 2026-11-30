@@ -39,7 +39,8 @@ export function Preloader() {
             duration: 1.05,
             ease: "power2.inOut",
             onUpdate: () => {
-              if (counter) counter.textContent = String(Math.round(count.value)).padStart(3, "0");
+              const text = String(Math.round(count.value)).padStart(3, "0");
+              if (counter && counter.textContent !== text) counter.textContent = text;
             },
           },
           0,

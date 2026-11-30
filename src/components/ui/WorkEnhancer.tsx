@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { whenIdle } from "@/lib/schedule";
 
 /** Loads the Work section's filter + preview behaviour once the page is interactive. */
 export function WorkEnhancer() {
@@ -11,11 +12,14 @@ export function WorkEnhancer() {
     if (!root) return;
     let cleanup: (() => void) | undefined;
     let cancelled = false;
-    import("@/lib/work-interactions").then(({ enhanceWork }) => {
-      if (!cancelled) cleanup = enhanceWork(root);
-    });
+    const cancelIdle = whenIdle(() =>
+      import("@/lib/work-interactions").then(({ enhanceWork }) => {
+        if (!cancelled) cleanup = enhanceWork(root);
+      }),
+    );
     return () => {
       cancelled = true;
+      cancelIdle();
       cleanup?.();
     };
   }, []);
