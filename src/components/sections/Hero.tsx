@@ -10,14 +10,20 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { site } from "@/content/site";
 import { available } from "@/lib/content";
+import { getPortrait } from "@/lib/portrait";
 import { HeroMotion } from "./HeroMotion";
 
-function Portrait() {
-  const { src, alt, width, height } = site.hero.portrait;
+type PortraitImage = NonNullable<ReturnType<typeof getPortrait>>;
+
+/**
+ * Cut-out portrait: the LCP element when present, so it's preloaded (high-priority <link> in <head>)
+ * and served as AVIF/WebP at the width it renders (height-driven: ~80–92% of the hero stage).
+ */
+function Portrait({ src, alt, width, height }: PortraitImage) {
   return (
     <div
       data-portrait-scroll
-      className="absolute inset-x-0 bottom-0 z-10 flex h-[92%] justify-center lg:h-[80%] xl:h-[86%]"
+      className="absolute inset-x-0 bottom-0 z-10 flex h-[92%] justify-center lg:h-[80%] lg:max-h-[46rem] xl:h-[86%]"
     >
       <div data-portrait-mouse className="h-full">
         <div data-portrait-reveal className="h-full">
@@ -26,8 +32,9 @@ function Portrait() {
             alt={alt}
             width={width}
             height={height}
-            priority
-            sizes="(min-width: 1024px) 36vw, 80vw"
+            preload
+            fetchPriority="high"
+            sizes={`(min-width: 1024px) min(46vw, ${Math.round((width / height) * 86)}vh), ${Math.round((width / height) * 46)}vh`}
             className="h-full w-auto max-w-none object-contain object-bottom"
           />
         </div>
@@ -62,6 +69,7 @@ function Monogram() {
  * desktop first-visit entrance and parallax once GSAP has loaded.
  */
 export function Hero() {
+  const portrait = getPortrait();
   return (
     <section
       aria-labelledby="hero-title"
@@ -88,7 +96,7 @@ export function Hero() {
           </div>
         </div>
 
-        {available.portrait ? <Portrait /> : <Monogram />}
+        {portrait ? <Portrait {...portrait} /> : <Monogram />}
 
         <div className="absolute bottom-[clamp(28px,4vh,48px)] left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex">
           <span data-hero-item className="type-label text-muted">

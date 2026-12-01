@@ -5,7 +5,6 @@ import { isTodo } from "@/lib/utils";
 export const available = {
   email: !isTodo(site.email),
   cv: !isTodo(site.cv.href),
-  portrait: !isTodo(site.hero.portrait.src),
 };
 
 export const activeSocials = site.socials.filter((s) => !isTodo(s.href));

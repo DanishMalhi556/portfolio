@@ -163,7 +163,7 @@ export default async function CaseStudyPage({ params }: Props) {
             index={index}
             kind="cover"
             sizes="(min-width: 1440px) 1344px, 100vw"
-            priority
+            preload
           />
         </ClipReveal>
       </div>

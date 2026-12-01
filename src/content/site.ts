@@ -4,7 +4,7 @@ import type { Site } from "./types";
 //
 // Placeholders:
 //   TODO_*      links/assets not provided yet. Components hide or disable anything still set to a
-//               TODO_* value (socials hidden, email box hidden, CV button disabled, portrait -> "DM").
+//               TODO_* value (socials hidden, email box hidden, CV button disabled).
 //   TODO(Dani)  copy that needs your real wording or details.
 
 export const site: Site = {
@@ -81,9 +81,9 @@ export const site: Site = {
     ],
     pitch:
       "I build AI-powered products end-to-end — from model to interface to launch. Final-year Software Engineer from Karachi.",
-    // Cut-out PNG/WebP with transparent background, ≥1600px tall. Put it in /public/images and set src
-    // to "/images/portrait.webp" plus its real width/height.
-    portrait: { src: "TODO_PORTRAIT", alt: "Portrait of Danish Malhi", width: 1200, height: 1600 },
+    // Drop a cut-out portrait at public/images/portrait.webp and it's used automatically (size read
+    // from the file; until then the hero shows the "DM" monogram). See README → Portrait.
+    portrait: { src: "/images/portrait.webp", alt: "Portrait of Danish Malhi" },
     primaryCta: { label: "View my work", href: "#work" },
   },
 
@@ -420,6 +420,7 @@ export const site: Site = {
 
   notFound: {
     title: "404",
+    marquee: ["404", "Page not found"],
     message: "This page doesn't exist — or it moved.",
     back: "Back home",
   },
