@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { site } from "@/content/site";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { useGsap } from "@/hooks/useGsap";
 import { INTRO_KEY, introStore, introWillPlay } from "@/lib/intro";
 
 /**
@@ -12,13 +12,25 @@ import { INTRO_KEY, introStore, introWillPlay } from "@/lib/intro";
 export function Preloader() {
   const root = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
+  // No intro (mobile, reduced motion, returning visitor): never load GSAP for it.
+  // Otherwise, never let the overlay outstay its welcome if GSAP fails to load.
+  useEffect(() => {
+    if (!introWillPlay()) {
+      introStore.set("skipped");
+      return;
+    }
+    const safety = setTimeout(() => {
+      if (document.documentElement.dataset.intro !== "play") return;
+      document.documentElement.dataset.intro = "done";
+      introStore.set("done");
+    }, 4000);
+    return () => clearTimeout(safety);
+  }, []);
+
+  useGsap(
+    ({ gsap }) => {
       const el = root.current;
-      if (!el || !introWillPlay()) {
-        introStore.set("skipped");
-        return;
-      }
+      if (!el) return;
       introStore.set("playing");
 
       const counter = el.querySelector<HTMLElement>("[data-counter]");
@@ -31,7 +43,7 @@ export function Preloader() {
       };
 
       const tl = gsap.timeline({ onComplete: finish });
-      tl.from("[data-letter]", { yPercent: 115, duration: 0.7, stagger: 0.035, ease: "power3.out" }, 0)
+      tl.to("[data-letter]", { y: 0, duration: 0.7, stagger: 0.035, ease: "power3.out" }, 0)
         .to(
           count,
           {
@@ -59,7 +71,8 @@ export function Preloader() {
         window.removeEventListener("keydown", skip);
       };
     },
-    { scope: root },
+    [],
+    { scope: root, enabled: introWillPlay },
   );
 
   return (

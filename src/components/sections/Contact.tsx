@@ -20,7 +20,7 @@ export function Contact() {
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <SocialLinks />
-            <CvButton />
+            <CvButton id="cv-contact" />
           </div>
           <p className="type-label mt-10 text-muted">
             {site.ui.localTime} · {site.city} <LiveClock className="text-fg" />

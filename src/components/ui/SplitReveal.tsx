@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, type ElementType, type ReactNode } from "react";
-import { EASE, MOTION_QUERY, gsap, loadSplitText, useGSAP } from "@/lib/gsap";
+import { useGsap } from "@/hooks/useGsap";
+import { EASE } from "@/lib/motion";
+import { isCovered } from "@/lib/page-transition";
 
 type Props = {
   children: ReactNode;
@@ -11,44 +13,49 @@ type Props = {
   delay?: number;
 };
 
-/** Lines slide up out of a mask on mount (SplitText, loaded on demand). Plain text without motion. */
+const motionOk = () => window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+/**
+ * Lines slide up out of a mask — only when arriving via a page transition (hidden under the overlay).
+ * On a direct load the text is simply visible at first paint (no flash, no LCP delay).
+ */
 export function SplitReveal({ children, as: Tag = "div", className, id, delay = 0.2 }: Props) {
   const ref = useRef<HTMLElement>(null);
 
-  useGSAP(
-    (_ctx, contextSafe) => {
+  useGsap(
+    ({ gsap, loadSplitText }, ctx) => {
       const el = ref.current;
-      if (!el || !contextSafe) return;
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_QUERY.ok, () => {
-        let alive = true;
-        gsap.set(el, { opacity: 0 });
-        const run = contextSafe((SplitText: Awaited<ReturnType<typeof loadSplitText>>) => {
-          gsap.set(el, { opacity: 1 });
-          SplitText.create(el, {
-            type: "lines",
-            mask: "lines",
-            aria: "none",
-            autoSplit: true,
-            onSplit: (self) =>
-              gsap.from(self.lines, {
-                yPercent: 105,
-                duration: 1.1,
-                stagger: 0.08,
-                ease: EASE.reveal,
-                delay,
-              }),
+      if (!el) return;
+      let alive = true;
+      gsap.set(el, { opacity: 0 });
+      loadSplitText()
+        .then((SplitText) => {
+          if (!alive) return;
+          ctx.add(() => {
+            gsap.set(el, { opacity: 1 });
+            SplitText.create(el, {
+              type: "lines",
+              mask: "lines",
+              aria: "none",
+              autoSplit: true,
+              onSplit: (self) =>
+                gsap.from(self.lines, {
+                  yPercent: 105,
+                  duration: 1.1,
+                  stagger: 0.08,
+                  ease: EASE.reveal,
+                  delay,
+                }),
+            });
           });
-        });
-        loadSplitText()
-          .then((SplitText) => alive && run(SplitText))
-          .catch(() => gsap.set(el, { opacity: 1 }));
-        return () => {
-          alive = false;
-        };
-      });
+        })
+        .catch(() => gsap.set(el, { opacity: 1 }));
+      return () => {
+        alive = false;
+      };
     },
-    { scope: ref },
+    [delay],
+    { scope: ref, enabled: () => isCovered() && motionOk() },
   );
 
   return (

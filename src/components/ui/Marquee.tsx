@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { MOTION_QUERY, ScrollTrigger, gsap, useGSAP } from "@/lib/gsap";
-import { whenIdle } from "@/lib/schedule";
+import { useGsap } from "@/hooks/useGsap";
+import { MOTION_QUERY } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Star } from "./Star";
 
@@ -24,58 +24,55 @@ export function Marquee({ items, direction = -1, speed = 70, outline = false, cl
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    (_context, contextSafe) => {
-      if (!contextSafe) return;
+  // The loop starts once the main thread is idle (GSAP loads then), keeping it off the load path.
+  useGsap(
+    ({ gsap, ScrollTrigger }) => {
       const mm = gsap.matchMedia();
-      const start = contextSafe(() =>
-        mm.add(MOTION_QUERY.ok, () => {
-          const el = track.current;
-          const wrap = root.current;
-          if (!el || !wrap) return;
+      mm.add(MOTION_QUERY.ok, () => {
+        const el = track.current;
+        const wrap = root.current;
+        if (!el || !wrap) return;
 
-          let copyWidth = el.scrollWidth / 2;
-          let x = 0;
-          let boost = 0;
-          let rate = 1;
-          let visible = true;
+        let copyWidth = el.scrollWidth / 2;
+        let x = 0;
+        let boost = 0;
+        let rate = 1;
+        let visible = true;
 
-          const setX = gsap.quickSetter(el, "x", "px");
-          const ro = new ResizeObserver(() => (copyWidth = el.scrollWidth / 2));
-          ro.observe(el);
-          const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), {
-            rootMargin: "120px",
-          });
-          io.observe(wrap);
+        const setX = gsap.quickSetter(el, "x", "px");
+        const ro = new ResizeObserver(() => (copyWidth = el.scrollWidth / 2));
+        ro.observe(el);
+        const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), {
+          rootMargin: "120px",
+        });
+        io.observe(wrap);
 
-          const st = ScrollTrigger.create({
-            trigger: wrap,
-            start: "top bottom",
-            end: "bottom top",
-            onUpdate: (self) => (boost = Math.min(Math.abs(self.getVelocity()) / 250, 8)),
-          });
+        const st = ScrollTrigger.create({
+          trigger: wrap,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: (self) => (boost = Math.min(Math.abs(self.getVelocity()) / 250, 8)),
+        });
 
-          const tick = (_time: number, deltaMs: number) => {
-            if (!visible || !copyWidth) return;
-            rate += (1 + boost - rate) * 0.08;
-            boost *= 0.9;
-            x = gsap.utils.wrap(-copyWidth, 0, x + direction * speed * rate * (deltaMs / 1000));
-            setX(x);
-          };
-          gsap.ticker.add(tick);
+        const tick = (_time: number, deltaMs: number) => {
+          if (!visible || !copyWidth) return;
+          rate += (1 + boost - rate) * 0.08;
+          boost *= 0.9;
+          x = gsap.utils.wrap(-copyWidth, 0, x + direction * speed * rate * (deltaMs / 1000));
+          setX(x);
+        };
+        gsap.ticker.add(tick);
 
-          return () => {
-            gsap.ticker.remove(tick);
-            ro.disconnect();
-            io.disconnect();
-            st.kill();
-          };
-        }),
-      );
-      // The loop starts once the main thread is idle, keeping it off the load path.
-      return whenIdle(start);
+        return () => {
+          gsap.ticker.remove(tick);
+          ro.disconnect();
+          io.disconnect();
+          st.kill();
+        };
+      });
     },
-    { scope: root },
+    [direction, speed],
+    { scope: root, when: "idle" },
   );
 
   return (

@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { useRef } from "react";
 import { BlueprintGrid } from "@/components/ui/BlueprintGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyEmail } from "@/components/ui/CopyEmail";
@@ -13,12 +10,7 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { site } from "@/content/site";
 import { available } from "@/lib/content";
-import { EASE, MOTION_QUERY, gsap, loadSplitText, useGSAP } from "@/lib/gsap";
-import { introStore, introWillPlay } from "@/lib/intro";
-import { whenIdle } from "@/lib/schedule";
-
-const MOUSE_QUERY = `${MOTION_QUERY.ok} and (hover: hover) and (pointer: fine)`;
-const MOUSE_RANGE = 12;
+import { HeroMotion } from "./HeroMotion";
 
 function Portrait() {
   const { src, alt, width, height } = site.hero.portrait;
@@ -65,109 +57,13 @@ function Monogram() {
   );
 }
 
+/**
+ * Hero (§5.2). Server-rendered and fully visible from CSS alone at first paint; <HeroMotion> adds the
+ * desktop first-visit entrance and parallax once GSAP has loaded.
+ */
 export function Hero() {
-  const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    (_context, contextSafe) => {
-      const q = gsap.utils.selector(root);
-      const mm = gsap.matchMedia();
-      if (!contextSafe) return;
-
-      // Parallax isn't needed for first paint: set it up when the main thread is idle.
-      const setupParallax = contextSafe(() => {
-        mm.add(MOTION_QUERY.ok, () => {
-          const scrollTrigger = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
-          gsap.to(q("[data-portrait-scroll]"), { yPercent: 10, ease: "none", scrollTrigger });
-          gsap.to(q("[data-row='0']"), { xPercent: -5, ease: "none", scrollTrigger });
-          gsap.to(q("[data-row='1']"), { xPercent: 5, ease: "none", scrollTrigger });
-        });
-
-        mm.add(MOUSE_QUERY, () => {
-          const target = q("[data-portrait-mouse]")[0];
-          if (!target) return;
-          const xTo = gsap.quickTo(target, "x", { duration: 1.1, ease: "power3.out" });
-          const yTo = gsap.quickTo(target, "y", { duration: 1.1, ease: "power3.out" });
-          const move = (e: PointerEvent) => {
-            xTo((e.clientX / window.innerWidth - 0.5) * 2 * MOUSE_RANGE);
-            yTo((e.clientY / window.innerHeight - 0.5) * 2 * MOUSE_RANGE);
-          };
-          window.addEventListener("pointermove", move);
-          return () => window.removeEventListener("pointermove", move);
-        });
-      });
-      const cancelIdle = whenIdle(setupParallax);
-
-      // Entrance only on the first visit, played as the preloader lifts. Returning visitors see it static.
-      if (!introWillPlay()) return cancelIdle;
-
-      const rows = q("[data-row]");
-      const reveal = q("[data-portrait-reveal]");
-      const items = q("[data-hero-item]");
-      const pitch = q("[data-hero-pitch]");
-      // Transform-only for the big elements: they stay painted under the preloader, so LCP is the first paint.
-      gsap.set(rows, { yPercent: 60 });
-      gsap.set(reveal, { yPercent: 18, scale: 0.92 });
-      gsap.set([...items, ...pitch], { opacity: 0 });
-      gsap.set(items, { y: 24 });
-
-      // SplitText is fetched while the preloader runs, so it's ready when the entrance starts.
-      const splitText = loadSplitText();
-      let alive = true;
-
-      const revealPitch = contextSafe((SplitText: Awaited<typeof splitText>, delay: number) => {
-        gsap.set(pitch, { opacity: 1 });
-        SplitText.create(pitch, {
-          type: "lines",
-          mask: "lines",
-          aria: "none",
-          autoSplit: true,
-          onSplit: (self) =>
-            gsap.from(self.lines, { yPercent: 100, duration: 1, stagger: 0.08, ease: EASE.reveal, delay }),
-        });
-      });
-
-      const play = contextSafe(() => {
-        const start = performance.now();
-        gsap
-          .timeline({ defaults: { ease: EASE.reveal } })
-          .to(rows, { yPercent: 0, duration: 1.3, stagger: 0.12, ease: "expo.out" }, 0)
-          .to(reveal, { yPercent: 0, scale: 1, duration: 1.4, ease: "expo.out" }, 0.1)
-          .to(items, { y: 0, opacity: 1, duration: 0.9, stagger: 0.07 }, 0.4);
-
-        splitText
-          .then((SplitText) => {
-            if (alive) revealPitch(SplitText, Math.max(0, 0.45 - (performance.now() - start) / 1000));
-          })
-          .catch(() => {
-            if (alive) gsap.to(pitch, { opacity: 1, duration: 0.6 });
-          });
-      });
-
-      if (introStore.get() === "done") {
-        play();
-        return () => {
-          alive = false;
-          cancelIdle();
-        };
-      }
-      const unsubscribe = introStore.subscribe(() => {
-        if (introStore.get() !== "done") return;
-        unsubscribe();
-        play();
-      });
-      return () => {
-        alive = false;
-        unsubscribe();
-        cancelIdle();
-      };
-    },
-    { scope: root },
-  );
-
   return (
     <section
-      ref={root}
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden pt-(--nav-h) lg:h-[calc(100svh-var(--infobar-h))] lg:min-h-[680px] lg:pt-0"
     >
@@ -219,7 +115,7 @@ export function Hero() {
                 {site.hero.primaryCta.label}
               </ButtonLink>
             </Magnetic>
-            <CvButton />
+            <CvButton id="cv-hero" />
           </div>
         </div>
 
@@ -237,6 +133,7 @@ export function Hero() {
           )}
         </div>
       </div>
+      <HeroMotion />
     </section>
   );
 }

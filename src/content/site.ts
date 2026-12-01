@@ -434,7 +434,12 @@ export const site: Site = {
     title: "Danish Malhi — Software Engineer, Applied AI & Product",
     description:
       "Final-year Software Engineer from Karachi building AI-powered products end-to-end. Open to internships and junior roles.",
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000", // TODO(Dani): set NEXT_PUBLIC_SITE_URL on Vercel
+    // Custom domain later: set NEXT_PUBLIC_SITE_URL. On Vercel the production domain is used automatically.
+    url:
+      process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000"),
     ogImage: "/opengraph-image",
     keywords: [
       "Danish Malhi",

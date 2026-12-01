@@ -1,24 +1,13 @@
+// GSAP + ScrollTrigger. Only import this from lazily loaded modules; components use loadGsap()
+// (lib/gsap-loader) so GSAP stays out of the initial bundle and loads after first paint.
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 
-// Register once. Occasional plugins (SplitText, Flip) are loaded where they're used.
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
-  gsap.defaults({ ease: "power3.out", duration: 0.9 });
-}
+gsap.registerPlugin(ScrollTrigger);
+gsap.defaults({ ease: "power3.out", duration: 0.9 });
 
-export const EASE = {
-  reveal: "power3.out",
-  overlay: "expo.inOut",
-} as const;
-
-export const MOTION_QUERY = {
-  ok: "(prefers-reduced-motion: no-preference)",
-  reduce: "(prefers-reduced-motion: reduce)",
-} as const;
-
-export { gsap, ScrollTrigger, useGSAP };
+export { gsap, ScrollTrigger };
+export { EASE, MOTION_QUERY } from "./motion";
 
 export async function loadSplitText() {
   const { SplitText } = await import("gsap/SplitText");

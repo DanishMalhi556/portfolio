@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { useGsap } from "@/hooks/useGsap";
 import { cn } from "@/lib/utils";
 
 const QUERY = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
@@ -16,8 +16,9 @@ type Props = {
 export function Magnetic({ children, strength = 0.3, className }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
 
-  useGSAP(
-    () => {
+  // GSAP is only loaded (when idle) on devices where the effect can run.
+  useGsap(
+    ({ gsap }) => {
       const el = ref.current;
       if (!el) return;
       const mm = gsap.matchMedia();
@@ -45,7 +46,8 @@ export function Magnetic({ children, strength = 0.3, className }: Props) {
         };
       });
     },
-    { scope: ref },
+    [strength],
+    { scope: ref, when: "idle", enabled: () => window.matchMedia(QUERY).matches },
   );
 
   return (
