@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { DM_Sans, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -81,6 +83,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <ScrollEffects />
           <PageTransition />
           <LazyCursor />
+          <Analytics />
+          <SpeedInsights />
         </Providers>
       </body>
     </html>

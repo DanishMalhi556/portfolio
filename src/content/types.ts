@@ -185,7 +185,7 @@ export type Site = {
     };
   };
   footer: { credit: string; notes: LinkItem };
-  notFound: { title: string; message: string; back: string };
+  notFound: { title: string; marquee: string[]; message: string; back: string };
   notes: { title: string; comingSoon: string; description: string };
   seo: { title: string; description: string; url: string; ogImage: string; keywords: string[] };
 };

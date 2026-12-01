@@ -44,12 +44,12 @@ type Props = {
   index: number;
   kind: "cover" | "preview";
   sizes: string;
-  priority?: boolean;
+  preload?: boolean;
   className?: string;
 };
 
 /** The project's cover/preview image if it exists in /public, otherwise <ProjectArt>. Fills its parent. */
-export function ProjectVisual({ project, index, kind, sizes, priority, className }: Props) {
+export function ProjectVisual({ project, index, kind, sizes, preload, className }: Props) {
   const image = project[kind];
   if (!publicAssetExists(image.src))
     return <ProjectArt project={project} index={index} className={className} />;
@@ -59,7 +59,7 @@ export function ProjectVisual({ project, index, kind, sizes, priority, className
       alt={image.alt}
       fill
       sizes={sizes}
-      priority={priority}
+      preload={preload}
       className={cn("object-cover", className)}
     />
   );

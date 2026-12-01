@@ -80,8 +80,8 @@ export function Marquee({ items, direction = -1, speed = 70, outline = false, cl
       <div ref={track} className="flex w-max will-change-transform">
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 items-center">
-            {items.map((item) => (
-              <span key={item} className="flex items-center">
+            {items.map((item, i) => (
+              <span key={i} className="flex items-center">
                 <span
                   className={cn(
                     "type-display whitespace-nowrap px-[0.14em] uppercase",
