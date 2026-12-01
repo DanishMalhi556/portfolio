@@ -1,4 +1,3 @@
-import { TransitionLink } from "@/components/layout/TransitionLink";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { Section } from "@/components/ui/Section";
@@ -53,7 +52,7 @@ export function Work() {
               data-tags={project.tags.join(" ")}
               className="transition-opacity duration-500"
             >
-              <TransitionLink
+              <a
                 href={`/work/${project.slug}`}
                 data-cursor="view"
                 data-preview={i}
@@ -85,7 +84,7 @@ export function Work() {
                     </li>
                   ))}
                 </ul>
-              </TransitionLink>
+              </a>
             </li>
           ))}
         </ul>

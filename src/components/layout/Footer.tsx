@@ -1,6 +1,5 @@
 import { site } from "@/content/site";
 import { activeSocials } from "@/lib/content";
-import { TransitionLink } from "./TransitionLink";
 
 /** Footer (§5.10): giant outlined name that rises into view, then credits and links. */
 export function Footer() {
@@ -42,9 +41,9 @@ export function Footer() {
             </li>
           ))}
           <li>
-            <TransitionLink href={site.footer.notes.href} className="link-underline">
+            <a href={site.footer.notes.href} className="link-underline">
               {site.footer.notes.label}
-            </TransitionLink>
+            </a>
           </li>
         </ul>
         {/* Plain anchor: SmoothScroll scrolls the current page to the top. */}

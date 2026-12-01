@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { TransitionLink } from "@/components/layout/TransitionLink";
 import { ClipReveal } from "@/components/ui/ClipReveal";
 import { Gallery } from "@/components/ui/Gallery";
 import { ArrowLeftIcon, ArrowUpRightIcon } from "@/components/ui/icons";
@@ -114,13 +113,13 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <article className="pt-(--nav-h) lg:pt-0">
       <header className="container-x pt-[clamp(40px,7vw,104px)]">
-        <TransitionLink
+        <a
           href="/#work"
           className="type-label link-underline inline-flex items-center gap-2 text-muted hover:text-fg"
         >
           <ArrowLeftIcon className="size-3.5" />
           {t.back}
-        </TransitionLink>
+        </a>
         <p className="type-label mt-10 text-muted">
           {pad(index)} — {project.category}
         </p>
@@ -208,7 +207,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </section>
       )}
 
-      <TransitionLink
+      <a
         href={`/work/${next.slug}`}
         data-cursor="view"
         className="group mt-[clamp(72px,10vw,144px)] block border-t border-line"
@@ -232,7 +231,7 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
           </div>
         </div>
-      </TransitionLink>
+      </a>
     </article>
   );
 }

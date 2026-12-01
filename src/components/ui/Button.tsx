@@ -1,5 +1,4 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { TransitionLink } from "@/components/layout/TransitionLink";
 import { cn, isExternal } from "@/lib/utils";
 
 export type ButtonVariant = "filled" | "outline";
@@ -48,14 +47,6 @@ export function ButtonLink({ href, variant = "filled", icon, className, children
       {icon}
     </>
   );
-  // Internal routes get the page-transition wipe.
-  if (href.startsWith("/")) {
-    return (
-      <TransitionLink href={href} className={buttonClass(variant, className)} {...rest}>
-        {content}
-      </TransitionLink>
-    );
-  }
   return (
     <a
       href={href}

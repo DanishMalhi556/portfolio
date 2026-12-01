@@ -283,6 +283,11 @@ html[data-intro="play"] {
   overflow: clip;
 }
 
+/* Letters wait below their mask until the (lazily loaded) preloader timeline lifts them. */
+html[data-intro="play"] [data-preloader] [data-letter] {
+  transform: translateY(115%);
+}
+
 /* ---------- Custom cursor (desktop, motion OK) ---------- */
 
 html.has-cursor,
@@ -350,4 +355,66 @@ html.has-cursor :is(input, textarea, [contenteditable="true"]) {
   position: absolute;
   inset-inline: 0;
   bottom: clamp(28px, 5vh, 48px);
+}
+
+/* ---------- Page-transition cover (state set by lib/page-transition) ---------- */
+
+[data-page-cover] {
+  visibility: hidden;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.6s var(--ease-overlay),
+    visibility 0s linear 0.7s;
+}
+
+[data-page-cover][data-state="cover"] {
+  visibility: visible;
+  transform: scaleY(1);
+  transition:
+    transform 0.6s var(--ease-overlay),
+    visibility 0s;
+}
+
+[data-page-cover][data-state="reveal"] {
+  transform-origin: 50% 0%;
+  transition:
+    transform 0.7s var(--ease-overlay) 0.05s,
+    visibility 0s linear 0.75s;
+}
+
+/* ---------- Compact header bar: CSS scroll-driven on desktop (no JS) ---------- */
+
+@keyframes compact-nav-in {
+  from {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+  to {
+    transform: translateY(0);
+    visibility: visible;
+  }
+}
+
+@media (min-width: 1024px) {
+  @supports (animation-timeline: scroll()) {
+    [data-compact-nav] {
+      animation: compact-nav-in linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 100px 160px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html [data-compact-nav] {
+    animation-duration: auto !important;
+  }
+}
+
+/* Native smooth anchors where Lenis isn't running (touch devices). Next turns it off for route changes. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
 }
