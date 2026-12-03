@@ -54,7 +54,7 @@ You are a senior creative front-end engineer building an **award-quality, animat
 | FR-5 | Hero with infinite giant marquee behind cut-out portrait, availability badge, socials, copy-email. |
 | FR-6 | Live local time (Karachi) in header, ticking each minute. |
 | FR-7 | Featured project (SpaceAR) with scroll-scrubbed canvas image-sequence. |
-| FR-8 | Work section: project list with hover image-reveal (desktop) and cards (mobile); filter by tag (All / AI-ML / Mobile / Web / Product). |
+| FR-8 | Work section: project list with hover image-reveal (desktop) and cards (mobile); filter by tag (All / AI-ML / Mobile / Web / Systems). |
 | FR-9 | Case-study page per project: hero, problem, role, process, tech, results, gallery, links, next-project link. |
 | FR-10 | Experience timeline. |
 | FR-11 | Tech stack logo grid with hover tooltips (no progress bars). |
@@ -163,24 +163,23 @@ Four columns, uppercase, separated by a 1px rule below (exactly the sakchamsingh
 - Preload frames progressively; draw with `requestAnimationFrame`; `devicePixelRatio`-aware canvas; cover-fit.
 
 ### 5.5 Selected Work
-- Header: `02 — SELECTED WORK` + filter pills (All / AI-ML / Mobile / Web / Product).
+- Header: `02 — SELECTED WORK` + filter pills (All / AI-ML / Mobile / Web / Systems).
 - **Desktop**: editorial list rows — index `01`, project name (large), category, year, arrow. On hover, a floating preview image follows the cursor (lerped, slight rotation, clip-path reveal); row text shifts right; other rows dim.
 - **Mobile**: stacked cards with image, name, tags.
 - Filter transition: FLIP animation (GSAP Flip plugin).
-- Projects (from `site.ts`, `TODO(Dani)` fill real ones — reuse the four from the old portfolio):
-  1. SpaceAR — AR + Computer Vision (Flagship)
-  2. Customer Segmentation & Fraud Detection — ML (KNN, K-Means, distance-metric study)
-  3. AI Search Agents — A*, BFS, DFS visualiser (8-puzzle, city graph)
-  4. Recruitment Portal — ASP.NET Core MVC
-  5. Palyt.ai Growth Strategy — Product/Marketing case study
-  6. This Portfolio — Next.js + GSAP
+- Projects (from `site.ts`; tags in brackets):
+  1. SpaceAR — AR + Computer Vision (Flagship) [Mobile, AI-ML]
+  2. Customer Segmentation & Fraud Detection — ML (KNN, K-Means, distance-metric study) [AI-ML]
+  3. Recruitment Form — the same form in ASP.NET Web Forms, classic MVC and ASP.NET Core MVC [Web]
+  4. Multi-VLAN Network Design — Cisco Packet Tracer, subnetting, inter-VLAN routing [Systems]
+  5. Employee Payroll System — normalised SQL Server database [Systems]
+  6. This Portfolio — Next.js + GSAP [Web]
 
 ### 5.6 Experience
 - Header `03 — EXPERIENCE`.
 - Vertical timeline; a line draws itself on scroll (scrubbed `scaleY`). Each entry: role, company, dates, location, 2–3 impact bullets, tech tags.
-  - **Marketing & Strategy — Palyt.ai** (`TODO(Dani): dates`): social media strategy for a US 21+ enthusiast community platform; content calendar, ad budget tiers, video guides, trend research.
-  - **BS Software Engineering — Iqra University** (`TODO(Dani): years`): AI/ML coursework (search, fuzzy logic, neural networks, ML), web engineering (ASP.NET), formal methods.
-  - `TODO(Dani)`: any internship / freelance.
+  - **BS Software Engineering — Iqra University** (2023–2027): SpaceAR FYP team lead; AI/ML coursework (search, fuzzy logic, neural networks, ML), web engineering (ASP.NET), networks, databases, formal methods.
+  - **Graphic Designer — Family business** (2016–Present): banners, visiting cards and vector artwork for plotter cutting.
 
 ### 5.7 Tech Stack — "Tools I build with"
 - Header `04 — TOOLKIT`.
