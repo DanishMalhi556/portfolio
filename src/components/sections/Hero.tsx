@@ -16,8 +16,30 @@ import { HeroMotion } from "./HeroMotion";
 type PortraitImage = NonNullable<ReturnType<typeof getPortrait>>;
 
 /**
+ * `sizes` for the portrait, mirroring the layout below. The image is height-driven (`h-full w-auto`),
+ * so its rendered width is aspect × box height, where the box is:
+ *   < lg: 92% of the stage, which is max(48svh, 360px)
+ *   lg:   80% of the hero (100svh − 112px info bar, min 680px), capped at 46rem (736px)
+ *   xl:   86% of the same, same cap
+ * Keep in step with the Tailwind classes on the hero <section>, the stage and the portrait wrapper.
+ */
+function portraitSizes(aspect: number) {
+  const px = (n: number) => `${Math.round(n)}px`;
+  const vh = (n: number) => `${Math.round(n * 10) / 10}vh`;
+  const desktop = (share: number) => {
+    const k = aspect * share;
+    return `min(max(${vh(k * 100)} - ${px(k * 112)}, ${px(k * 680)}), ${px(aspect * 736)})`;
+  };
+  return [
+    `(min-width: 1280px) ${desktop(0.86)}`,
+    `(min-width: 1024px) ${desktop(0.8)}`,
+    `max(${vh(aspect * 0.92 * 48)}, ${px(aspect * 0.92 * 360)})`,
+  ].join(", ");
+}
+
+/**
  * Cut-out portrait: the LCP element when present, so it's preloaded (high-priority <link> in <head>)
- * and served as AVIF/WebP at the width it renders (height-driven: ~80–92% of the hero stage).
+ * and served as AVIF/WebP at the width it renders.
  */
 function Portrait({ src, alt, width, height }: PortraitImage) {
   return (
@@ -34,7 +56,7 @@ function Portrait({ src, alt, width, height }: PortraitImage) {
             height={height}
             preload
             fetchPriority="high"
-            sizes={`(min-width: 1024px) min(46vw, ${Math.round((width / height) * 86)}vh), ${Math.round((width / height) * 46)}vh`}
+            sizes={portraitSizes(width / height)}
             className="h-full w-auto max-w-none object-contain object-bottom"
           />
         </div>
