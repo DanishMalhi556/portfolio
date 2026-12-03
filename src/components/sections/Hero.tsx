@@ -11,35 +11,47 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { site } from "@/content/site";
 import { available } from "@/lib/content";
 import { getPortrait } from "@/lib/portrait";
+import { cn } from "@/lib/utils";
 import { HeroMotion } from "./HeroMotion";
 
 type PortraitImage = NonNullable<ReturnType<typeof getPortrait>>;
 
 /**
  * `sizes` for the portrait, mirroring the layout below. The image is height-driven (`h-full w-auto`),
- * so its rendered width is aspect × box height, where the box is:
+ * so its width is aspect × box height, where the box is:
  *   < lg: 92% of the stage, which is max(48svh, 360px)
  *   lg:   80% of the hero (100svh − 112px info bar, min 680px), capped at 46rem (736px)
  *   xl:   86% of the same, same cap
+ * On desktop the width is also capped to the gap between the hero's text blocks (see Portrait):
+ *   lg: (container + gap) / 4 ≈ 25.5vw;  xl: container / 3, i.e. min(33.3vw, 480px) with a 1440px max.
  * Keep in step with the Tailwind classes on the hero <section>, the stage and the portrait wrapper.
  */
 function portraitSizes(aspect: number) {
   const px = (n: number) => `${Math.round(n)}px`;
   const vh = (n: number) => `${Math.round(n * 10) / 10}vh`;
-  const desktop = (share: number) => {
+  const desktop = (share: number, cap: string) => {
     const k = aspect * share;
-    return `min(max(${vh(k * 100)} - ${px(k * 112)}, ${px(k * 680)}), ${px(aspect * 736)})`;
+    return `min(max(${vh(k * 100)} - ${px(k * 112)}, ${px(k * 680)}), ${px(aspect * 736)}, ${cap})`;
   };
   return [
-    `(min-width: 1280px) ${desktop(0.86)}`,
-    `(min-width: 1024px) ${desktop(0.8)}`,
+    `(min-width: 1280px) ${desktop(0.86, "33.3vw, 480px")}`,
+    `(min-width: 1024px) ${desktop(0.8, "25.5vw")}`,
     `max(${vh(aspect * 0.92 * 48)}, ${px(aspect * 0.92 * 360)})`,
   ].join(", ");
 }
 
 /**
  * Cut-out portrait: the LCP element when present, so it's preloaded (high-priority <link> in <head>)
- * and served as AVIF/WebP at the width it renders.
+ * and served as AVIF/WebP at the width it renders. Its left/right edges fade out, so a photo cropped
+ * at the shoulders doesn't end in hard vertical lines.
+ *
+ * On desktop it never runs under the hero's text blocks: its width is capped to the free columns
+ * between them (and it shrinks inside its box, anchored to the bottom).
+ *   xl: both blocks span 4 of 12 columns. With --pad-x = 2 × --gap-x (true at every desktop width)
+ *       the gap between them is exactly a third of the container, centred.
+ *   lg: the left block spans 5 columns, so the gap is (container + gap) / 4, centred
+ *       (container − 3 × gap) / 24 right of the middle; a left margin of twice that shifts it there
+ *       (margin, not transform, because GSAP owns the transforms on these wrappers).
  */
 function Portrait({ src, alt, width, height }: PortraitImage) {
   return (
@@ -47,7 +59,10 @@ function Portrait({ src, alt, width, height }: PortraitImage) {
       data-portrait-scroll
       className="absolute inset-x-0 bottom-0 z-10 flex h-[92%] justify-center lg:h-[80%] lg:max-h-[46rem] xl:h-[86%]"
     >
-      <div data-portrait-mouse className="h-full">
+      <div
+        data-portrait-mouse
+        className="h-full lg:ml-[calc((min(100%,var(--max-w))-3*var(--gap-x))/12)] lg:max-w-[calc((min(100%,var(--max-w))+var(--gap-x))/4)] xl:ml-0 xl:max-w-[calc(min(100%,var(--max-w))/3)]"
+      >
         <div data-portrait-reveal className="h-full">
           <Image
             src={src}
@@ -57,7 +72,7 @@ function Portrait({ src, alt, width, height }: PortraitImage) {
             preload
             fetchPriority="high"
             sizes={portraitSizes(width / height)}
-            className="h-full w-auto max-w-none object-contain object-bottom"
+            className="h-full w-auto max-w-none object-contain object-bottom [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] lg:max-w-full"
           />
         </div>
       </div>
@@ -120,7 +135,14 @@ export function Hero() {
 
         {portrait ? <Portrait {...portrait} /> : <Monogram />}
 
-        <div className="absolute bottom-[clamp(28px,4vh,48px)] left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex">
+        {/* With a portrait the cue sits on it; at lg the portrait is small (and off-centre), so the cue
+            would cover the face. Show it from xl there. */}
+        <div
+          className={cn(
+            "absolute bottom-[clamp(28px,4vh,48px)] left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3",
+            portrait ? "xl:flex" : "lg:flex",
+          )}
+        >
           <span data-hero-item className="type-label text-muted">
             {site.ui.scroll}
           </span>
