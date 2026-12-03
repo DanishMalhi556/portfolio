@@ -1,4 +1,4 @@
-export type ProjectTag = "AI-ML" | "Mobile" | "Web" | "Product";
+export type ProjectTag = "AI-ML" | "Mobile" | "Web" | "Systems";
 export type WorkFilter = "All" | ProjectTag;
 
 export type ImageAsset = {
