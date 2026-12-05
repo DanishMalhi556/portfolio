@@ -33,19 +33,24 @@ export function applyScrollEffects(root: ParentNode = document) {
       });
     });
 
-    // Strictly sequential: word n brightens over its own 1/N of the scroll range, in reading order, and
-    // every word is dimmed up front (immediateRender), so a later word is never brighter than an
-    // earlier one. Fully lit when the paragraph's centre reaches 40% of the viewport. Highlighted
-    // words only differ in colour.
+    // Strictly sequential: word n brightens over its own 1/N of the scroll range, in reading order.
+    // The set() at the start dims every word as the paragraph's top enters the viewport, so a later
+    // word is never brighter than an earlier one. Until the paragraph is first reached the text stays
+    // fully opaque, so it isn't low-contrast at load (it stays dimmed off-screen after that, ready to
+    // replay). Fully lit when the paragraph's centre reaches 40% of the viewport. Highlighted words
+    // only differ in colour.
     root.querySelectorAll<HTMLElement>('[data-fx="scrub"]').forEach((el) => {
+      const words = el.querySelectorAll("[data-fx-word]");
       gsap
         .timeline({
           scrollTrigger: { trigger: el, start: "top bottom", end: "center 40%", scrub: true },
         })
+        .set(words, { opacity: 0.15, immediateRender: false }, 0)
         .fromTo(
-          el.querySelectorAll("[data-fx-word]"),
+          words,
           { opacity: 0.15 },
-          { opacity: 1, duration: 1, stagger: 1, ease: "none", immediateRender: true },
+          { opacity: 1, duration: 1, stagger: 1, ease: "none", immediateRender: false },
+          0,
         );
     });
 
