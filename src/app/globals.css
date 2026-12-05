@@ -143,7 +143,11 @@
 /* ---------- Base ---------- */
 
 @layer base {
+  /* scrollbar-gutter: classic (non-overlay) scrollbars disappear while scrolling is locked (the
+     first-visit intro, the menu). Reserving their gutter keeps the page width fixed, so the hero
+     doesn't jump or rewrap when the intro hands scrolling back. */
   html {
+    scrollbar-gutter: stable;
     background-color: var(--bg);
     color: var(--fg);
     -webkit-font-smoothing: antialiased;
@@ -312,9 +316,16 @@ html:not([data-intro="play"]) [data-preloader] {
   display: none;
 }
 
+/* The reserved scrollbar gutter (see html in Base) shows the canvas, i.e. the root background: paint
+   it the panel's colour while the intro plays, and keep the page's own colour on <body>. */
 html[data-intro="play"] {
   overflow: hidden;
   overflow: clip;
+  background-color: var(--fg);
+}
+
+html[data-intro="play"] body {
+  background-color: var(--bg);
 }
 
 /* Letters wait below their mask until the (lazily loaded) preloader timeline lifts them. */
