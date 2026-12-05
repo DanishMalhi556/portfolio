@@ -24,11 +24,17 @@ const displayItalic = Inter_Tight({
   preload: false,
 });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+// next/font's automatic fallback for this font is Arial scaled to 134.59%, which is far wider than
+// a monospace face in our uppercase labels: the hero CTAs wrapped to two rows until the font loaded,
+// shifting the hero text. The fallback is a monospace face instead (see "JetBrains Mono Fallback"
+// in globals.css), which advances the same 0.6em per character, so lines break identically.
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-jetbrains-mono",
   display: "swap",
+  adjustFontFallback: false,
+  fallback: ["JetBrains Mono Fallback"],
 });
 
 export const metadata: Metadata = {

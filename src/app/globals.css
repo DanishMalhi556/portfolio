@@ -3,6 +3,24 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Fallback for JetBrains Mono while it loads (next/font's own is turned off for it, see layout.tsx).
+ * Courier New, and its metric twins Cousine / Liberation Mono, advance 1229/2048 = 0.6001em per
+ * character, JetBrains Mono 0.6em, so text runs the same width and wraps the same way.
+ * Overrides use JetBrains Mono's metrics (ascent 1020, descent 300, per 1000 units), divided by
+ * size-adjust; values from next's bundled capsize-font-metrics.json.
+ */
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src:
+    local("Courier New"), local("CourierNewPSMT"), local("Cousine"), local("Cousine Regular"),
+    local("Liberation Mono"), local("LiberationMono"), local("Droid Sans Mono"), local("DroidSansMono");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 /* ---------- Theme tokens ---------- */
 
 :root {
