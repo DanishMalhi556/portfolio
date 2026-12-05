@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { site } from "@/content/site";
 import { contactSchema, fieldErrors, type ContactField } from "@/lib/contact-schema";
 import { cn } from "@/lib/utils";
+import { ChevronDownIcon } from "./icons";
 
 type Status = "idle" | "sending" | "success" | "error";
 const f = site.contact.form;
@@ -177,24 +178,33 @@ export function ContactForm() {
         <label htmlFor="contact-subject" className="type-label text-muted">
           {f.subject}
         </label>
-        <select
-          id="contact-subject"
-          name="subject"
-          required
-          defaultValue=""
-          aria-invalid={Boolean(errors.subject)}
-          aria-describedby={describe("subject")}
-          className={cn(inputClass, "pt-2 [&:invalid]:text-muted")}
-        >
-          <option value="" disabled>
-            {f.subjectPlaceholder}
-          </option>
-          {f.subjects.map((s) => (
-            <option key={s} value={s}>
-              {s}
+        {/* Native arrow off (its colour doesn't follow the theme); our chevron uses currentColor and lets
+            clicks fall through to the select. Options get the page colours so the open list reads in
+            both themes. */}
+        <div className="relative text-fg">
+          <select
+            id="contact-subject"
+            name="subject"
+            required
+            defaultValue=""
+            aria-invalid={Boolean(errors.subject)}
+            aria-describedby={describe("subject")}
+            className={cn(
+              inputClass,
+              "cursor-pointer appearance-none pt-2 pr-9 [&:invalid]:text-muted [&_option]:bg-bg [&_option]:text-fg",
+            )}
+          >
+            <option value="" disabled>
+              {f.subjectPlaceholder}
             </option>
-          ))}
-        </select>
+            {f.subjects.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+          <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-1 size-5 -translate-y-1/2" />
+        </div>
         <p id="contact-subject-error" className="mt-2 min-h-5 text-sm text-red-700 dark:text-red-400">
           {errors.subject}
         </p>
