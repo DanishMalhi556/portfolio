@@ -283,7 +283,7 @@
 @utility portrait-fade {
   mask-image:
     linear-gradient(to bottom, #000 80%, transparent),
-    linear-gradient(to top right, transparent 10%, #000 35%),
+    linear-gradient(to top right, transparent 16%, #000 40%),
     linear-gradient(to top left, transparent 6%, #000 22%);
   mask-composite: intersect;
 }
