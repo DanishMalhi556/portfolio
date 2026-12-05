@@ -144,6 +144,8 @@ export type Site = {
     empty: string;
   };
   caseStudy: {
+    /** Used in titles and social cards: "<project> — Case study | <name>". */
+    label: string;
     role: string;
     year: string;
     stack: string;

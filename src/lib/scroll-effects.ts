@@ -8,7 +8,7 @@ import { whenIdle } from "@/lib/schedule";
  *   data-fx="chars"     its [data-fx-char] rise and un-skew with scroll
  *   data-fx="rise"      its [data-fx-rise] slides up out of its mask with scroll
  *   data-fx="header"    section label rises and its rule draws in, once
- *   data-fx="scrub"     its [data-fx-word] brighten 0.15 → 1 with scroll (full opacity until it enters)
+ *   data-fx="scrub"     its [data-fx-word] brighten 0.15 → 1 one at a time, in order, with scroll
  *   data-fx="count"     its [data-fx-count] counts from 0 to data-value, once
  * Set up in one batch after idle so it never competes with hydration.
  * Nothing runs under reduced motion. Returns a cleanup.
@@ -33,18 +33,25 @@ export function applyScrollEffects(root: ParentNode = document) {
       });
     });
 
+    // Strictly sequential: word n brightens over its own 1/N of the scroll range, in reading order.
+    // The set() at the start dims every word as the paragraph's top enters the viewport, so a later
+    // word is never brighter than an earlier one. Until the paragraph is first reached the text stays
+    // fully opaque, so it isn't low-contrast at load (it stays dimmed off-screen after that, ready to
+    // replay). Fully lit when the paragraph's centre reaches 40% of the viewport. Highlighted words
+    // only differ in colour.
     root.querySelectorAll<HTMLElement>('[data-fx="scrub"]').forEach((el) => {
-      gsap.fromTo(
-        el.querySelectorAll("[data-fx-word]"),
-        { opacity: 0.15 },
-        {
-          opacity: 1,
-          ease: "none",
-          stagger: 0.08,
-          immediateRender: false,
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom 50%", scrub: true },
-        },
-      );
+      const words = el.querySelectorAll("[data-fx-word]");
+      gsap
+        .timeline({
+          scrollTrigger: { trigger: el, start: "top bottom", end: "center 40%", scrub: true },
+        })
+        .set(words, { opacity: 0.15, immediateRender: false }, 0)
+        .fromTo(
+          words,
+          { opacity: 0.15 },
+          { opacity: 1, duration: 1, stagger: 1, ease: "none", immediateRender: false },
+          0,
+        );
     });
 
     root.querySelectorAll<HTMLElement>('[data-fx="count"]').forEach((el) => {

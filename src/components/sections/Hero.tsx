@@ -11,7 +11,6 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { site } from "@/content/site";
 import { available } from "@/lib/content";
 import { getPortrait } from "@/lib/portrait";
-import { cn } from "@/lib/utils";
 import { HeroMotion } from "./HeroMotion";
 
 type PortraitImage = NonNullable<ReturnType<typeof getPortrait>>;
@@ -20,7 +19,7 @@ type PortraitImage = NonNullable<ReturnType<typeof getPortrait>>;
  * `sizes` for the portrait, mirroring the layout below. The image is height-driven (`h-full w-auto`),
  * so its width is aspect × box height, where the box is:
  *   < lg: 92% of the stage, which is max(48svh, 360px)
- *   lg:   80% of the hero (100svh − 112px info bar, min 680px), capped at 46rem (736px)
+ *   lg:   80% of the hero (100svh − 112px info bar, min 440px), capped at 46rem (736px)
  *   xl:   86% of the same, same cap
  * On desktop the width is also capped to the gap between the hero's text blocks (see Portrait):
  *   lg: (container + gap) / 4 ≈ 25.5vw;  xl: container / 3, i.e. min(33.3vw, 480px) with a 1440px max.
@@ -31,7 +30,7 @@ function portraitSizes(aspect: number) {
   const vh = (n: number) => `${Math.round(n * 10) / 10}vh`;
   const desktop = (share: number, cap: string) => {
     const k = aspect * share;
-    return `min(max(${vh(k * 100)} - ${px(k * 112)}, ${px(k * 680)}), ${px(aspect * 736)}, ${cap})`;
+    return `min(max(${vh(k * 100)} - ${px(k * 112)}, ${px(k * 440)}), ${px(aspect * 736)}, ${cap})`;
   };
   return [
     `(min-width: 1280px) ${desktop(0.86, "33.3vw, 480px")}`,
@@ -42,8 +41,8 @@ function portraitSizes(aspect: number) {
 
 /**
  * Cut-out portrait: the LCP element when present, so it's preloaded (high-priority <link> in <head>)
- * and served as AVIF/WebP at the width it renders. Its left/right edges fade out, so a photo cropped
- * at the shoulders doesn't end in hard vertical lines.
+ * and served as AVIF/WebP at the width it renders. Only its bottom edge fades (see portrait-fade).
+ * It sits above both marquee rows (z-10 over z-0), so the text always runs behind it.
  *
  * On desktop it never runs under the hero's text blocks: its width is capped to the free columns
  * between them (and it shrinks inside its box, anchored to the bottom).
@@ -72,7 +71,7 @@ function Portrait({ src, alt, width, height }: PortraitImage) {
             preload
             fetchPriority="high"
             sizes={portraitSizes(width / height)}
-            className="h-full w-auto max-w-none object-contain object-bottom [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] lg:max-w-full"
+            className="portrait-fade h-full w-auto max-w-none object-contain object-bottom lg:max-w-full"
           />
         </div>
       </div>
@@ -110,7 +109,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden pt-(--nav-h) lg:h-[calc(100svh-var(--infobar-h))] lg:min-h-[680px] lg:pt-0"
+      className="relative isolate overflow-hidden pt-(--nav-h) lg:h-[calc(100svh-var(--infobar-h))] lg:min-h-[440px] lg:pt-0"
     >
       <BlueprintGrid
         className="lg:hidden"
@@ -124,7 +123,10 @@ export function Hero() {
       />
 
       <div className="relative h-[48svh] min-h-[360px] lg:absolute lg:inset-0 lg:h-auto lg:min-h-0">
-        <div className="absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 text-giant lg:top-[9%] lg:translate-y-0">
+        {/* On short desktop windows the type shrinks with the viewport height, so both rows end above the
+            text blocks (~290px of the hero, which starts 9% down): size ≈ (0.91 × hero − 290px) / 1.8,
+            with hero = 100svh − 112px. Unchanged from 1440×900 up and on phones. */}
+        <div className="absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 text-giant lg:top-[9%] lg:translate-y-0 lg:text-[length:clamp(3.5rem,50.5svh_-_218px,var(--text-giant))]">
           <div data-row="0">
             <Marquee items={site.hero.marquee[0]} direction={-1} />
           </div>
@@ -135,20 +137,19 @@ export function Hero() {
 
         {portrait ? <Portrait {...portrait} /> : <Monogram />}
 
-        {/* With a portrait the cue sits on it; at lg the portrait is small (and off-centre), so the cue
-            would cover the face. Show it from xl there. */}
-        <div
-          className={cn(
-            "absolute bottom-[clamp(28px,4vh,48px)] left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3",
-            portrait ? "xl:flex" : "lg:flex",
-          )}
-        >
-          <span data-hero-item className="type-label text-muted">
-            {site.ui.scroll}
-          </span>
-          <span data-hero-item className="block h-12 w-px overflow-hidden bg-line">
-            <span className="block h-full w-full animate-scroll-line bg-fg" />
-          </span>
+        {/* Scroll cue in the bottom-right corner: in the page margin beside the email block, clear of
+            the portrait, bottom-aligned with the text blocks. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-[clamp(28px,4vh,48px)] z-20 hidden lg:block">
+          <div className="container-x relative">
+            <div className="absolute right-[calc(var(--pad-x)/2)] bottom-0 flex translate-x-1/2 flex-col items-center gap-3">
+              <span data-hero-item className="type-label text-muted [writing-mode:vertical-rl]">
+                {site.ui.scroll}
+              </span>
+              <span data-hero-item className="block h-12 w-px overflow-hidden bg-line">
+                <span className="block h-full w-full animate-scroll-line bg-fg" />
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 

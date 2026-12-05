@@ -58,6 +58,9 @@
 @theme {
   --text-giant: clamp(4rem, 1.2rem + 12vw, 13.75rem);
   --text-giant--line-height: 0.9;
+  /* Page titles: the longest word ("Segmentation", 6.2em) fits a 320px screen; 216px max fits the 1344px container. */
+  --text-title: clamp(2.5rem, 13.5vw, 13.5rem);
+  --text-title--line-height: 0.9;
   --text-section: clamp(2.75rem, 1.4rem + 6vw, 7.5rem);
   --text-section--line-height: 0.9;
   --text-statement: clamp(1.75rem, 1.1rem + 2.4vw, 3.5rem);
@@ -270,6 +273,19 @@
   color: var(--bg);
   -webkit-text-stroke: max(2px, 0.014em) var(--fg);
   paint-order: stroke fill;
+}
+
+/*
+ * Hero portrait: a soft fade along the bottom edge only. The photo crops the jacket at its left edge
+ * (from 75% down) and its right edge (from 93% down), so the two bottom corners also fade along a
+ * diagonal; that dissolves the crop lines without a vertical fade band (which read as a box).
+ */
+@utility portrait-fade {
+  mask-image:
+    linear-gradient(to bottom, #000 80%, transparent),
+    linear-gradient(to top right, transparent 16%, #000 40%),
+    linear-gradient(to top left, transparent 6%, #000 22%);
+  mask-composite: intersect;
 }
 
 /* ---------- Preloader (state set by an inline script in <head>) ---------- */

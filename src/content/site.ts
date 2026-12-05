@@ -79,7 +79,7 @@ export const site: Site = {
       ["Machine Learning", "Computer Vision", "Design Eye"],
     ],
     pitch:
-      "I build AI-powered apps end-to-end — from model to interface. Final-year Software Engineer from Karachi, open to internships.",
+      "I build AI-powered apps end-to-end — from model to interface. Final-year Software Engineering student from Karachi, open to internships.",
     // Cut-out portrait at public/images/portrait.webp (until then the hero shows the "DM" monogram).
     portrait: { src: "/images/portrait.webp", alt: "Portrait of Danish Malhi" },
     primaryCta: { label: "View my work", href: "#work" },
@@ -92,7 +92,7 @@ export const site: Site = {
     stats: [
       { value: 3, suffix: "+", label: "Years of SE study" },
       { value: 6, label: "Projects built" },
-      { value: 4, label: "Person FYP team I lead" },
+      { value: 4, label: "People on my FYP team" },
       { value: 6, suffix: "+", label: "Years designing for print" },
     ],
     more: { label: "More about me →", href: "#experience" },
@@ -134,6 +134,7 @@ export const site: Site = {
   },
 
   caseStudy: {
+    label: "Case study",
     role: "Role",
     year: "Year",
     stack: "Stack",
@@ -404,7 +405,7 @@ export const site: Site = {
       kind: "education",
       start: "2023",
       end: "2027",
-      location: "Umerkot, PK",
+      location: "Karachi, PK",
       bullets: [
         "Final-year project SpaceAR: team lead of 4, FYP-I graded A.",
         "AI/ML coursework: search algorithms, fuzzy logic, neural networks and machine learning.",
@@ -521,7 +522,7 @@ export const site: Site = {
   },
 
   footer: {
-    credit: "Designed & built by Dani",
+    credit: "Designed & built by Danish Malhi",
     notes: { label: "Notes", href: "/notes" },
   },
 
