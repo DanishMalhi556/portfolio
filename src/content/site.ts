@@ -419,7 +419,7 @@ export const site: Site = {
       kind: "work",
       start: "2016",
       end: "Present",
-      location: "Karachi, PK",
+      location: "Umerkot, PK",
       bullets: [
         "Designed banners and visiting cards for local customers — regularly from 2016 to 2022, and during vacations since.",
         "Prepared vector artwork for plotter cutting.",
