@@ -9,7 +9,7 @@ import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { site } from "@/content/site";
-import { getNextProject, getProject } from "@/lib/content";
+import { caseStudyTitle, getNextProject, getProject } from "@/lib/content";
 import { isTodo, pad } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,16 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
   const url = `/work/${project.slug}`;
+  const title = caseStudyTitle(project);
+  // The card image (and its alt) comes from ./opengraph-image; Twitter falls back to it.
   return {
-    title: project.title,
+    title: { absolute: title },
     description: project.summary,
     alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
-      title: `${project.title} — ${site.name}`,
-      description: project.summary,
-    },
+    openGraph: { type: "article", url, title, description: project.summary },
+    twitter: { card: "summary_large_image", title, description: project.summary },
   };
 }
 

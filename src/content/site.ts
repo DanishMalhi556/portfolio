@@ -134,6 +134,7 @@ export const site: Site = {
   },
 
   caseStudy: {
+    label: "Case study",
     role: "Role",
     year: "Year",
     stack: "Stack",
