@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { site } from "@/content/site";
 
 // The overlay (and its motion code) loads on first hover/focus of the Menu button.
@@ -32,7 +33,9 @@ export function MenuButton() {
       >
         {site.ui.menu}
       </button>
-      {Menu && <Menu open={open} onClose={close} returnFocusRef={button} />}
+      {/* Portalled to <body>: on desktop the compact bar is slid in with a CSS transform, and a
+          transformed ancestor would turn the overlay's `position: fixed` into a 56px strip inside the bar. */}
+      {Menu && createPortal(<Menu open={open} onClose={close} returnFocusRef={button} />, document.body)}
     </>
   );
 }
