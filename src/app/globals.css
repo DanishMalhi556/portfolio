@@ -272,6 +272,19 @@
   paint-order: stroke fill;
 }
 
+/*
+ * Hero portrait: a soft fade along the bottom edge only. The photo crops the jacket at its left edge
+ * (from 75% down) and its right edge (from 93% down), so the two bottom corners also fade along a
+ * diagonal; that dissolves the crop lines without a vertical fade band (which read as a box).
+ */
+@utility portrait-fade {
+  mask-image:
+    linear-gradient(to bottom, #000 80%, transparent),
+    linear-gradient(to top right, transparent 10%, #000 35%),
+    linear-gradient(to top left, transparent 6%, #000 22%);
+  mask-composite: intersect;
+}
+
 /* ---------- Preloader (state set by an inline script in <head>) ---------- */
 
 html:not([data-intro="play"]) [data-preloader] {
