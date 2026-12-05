@@ -67,7 +67,7 @@ export function Work() {
                   />
                 </div>
                 <span className="type-label text-muted lg:col-span-1">{pad(i + 1)}</span>
-                <h3 className="type-display mt-2 text-[clamp(2rem,1.2rem+3vw,4.5rem)] transition-transform duration-500 ease-reveal lg:col-span-6 lg:mt-0 lg:group-hover:translate-x-4">
+                <h3 className="type-display mt-2 text-[clamp(2rem,1.2rem+3vw,4.5rem)] wrap-anywhere transition-transform duration-500 ease-reveal lg:col-span-6 lg:mt-0 lg:group-hover:translate-x-4">
                   {project.title}
                 </h3>
                 <span className="type-label mt-3 block text-muted lg:col-span-3 lg:mt-0">

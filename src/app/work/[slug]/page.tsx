@@ -121,7 +121,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <p className="type-label mt-10 text-muted">
           {pad(index)} — {project.category}
         </p>
-        <SplitReveal as="h1" className="type-display mt-4 text-giant">
+        <SplitReveal as="h1" className="type-display mt-4 text-title wrap-anywhere">
           {project.title}
         </SplitReveal>
         <p className="measure mt-8 text-lead">{project.summary}</p>

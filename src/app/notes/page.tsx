@@ -12,7 +12,7 @@ export default function NotesPage() {
   return (
     <section className="container-x flex min-h-[70svh] flex-col justify-end pt-(--nav-h) pb-[clamp(48px,8vw,112px)]">
       <p className="type-label text-muted">{site.notes.description}</p>
-      <h1 className="type-display mt-4 text-giant">{site.notes.title}</h1>
+      <h1 className="type-display mt-4 text-title wrap-anywhere">{site.notes.title}</h1>
       <p className="type-label mt-6">{site.notes.comingSoon}</p>
     </section>
   );
